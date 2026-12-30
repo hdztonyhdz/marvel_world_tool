@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARVEL // POWER INDEX</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (condensed display) & Inter (clean body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        marvel: {
+                            red: '#E62429',
+                            darkRed: '#B91C20',
+                            ice: '#F4F7FA',
+                            card: '#FFFFFF',
+                            ink: '#111827',
+                            slateBorder: '#CBD5E1',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Base icey white styling & smooth transitions */
+        html, body {
+            background-color: #F4F7FA;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F7FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Accordion animation */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.24s ease-out;
+        }
+        .accordion-item[data-open="true"] .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .chevron-icon {
+            transition: transform 0.2s ease;
+        }
+        .accordion-item[data-open="true"] .chevron-icon {
+            transform: rotate(180deg);
+        }
+        /* Hide scrollbars on horizontal filter pill rows while keeping scrollable */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-marvel-ice text-marvel-ink min-h-screen flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-marvel-slateBorder shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+                <!-- Brand -->
+                <div class="flex items-center justify-between">
+                    <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left focus:outline-none group">
+                        <span class="bg-marvel-red text-white font-display font-bold text-lg sm:text-xl tracking-wider px-2 py-0.5 uppercase rounded-sm shadow-sm">
+                            MARVEL
+                        </span>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-marvel-ink uppercase group-hover:text-marvel-red transition-colors">
+                            // POWER INDEX
+                        </span>
+                    </button>
+                    <span id="headerStatBadge" class="sm:hidden text-[11px] font-display uppercase tracking-wider px-2 py-0.5 bg-marvel-ice border border-marvel-slateBorder rounded-sm text-slate-600">
+                        112 ENTITIES
+                    </span>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0" aria-label="Main Navigation">
+                    <button data-view="power" class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border transition-all whitespace-nowrap cursor-pointer">
+                        Power Index
+                    </button>
+                    <button data-view="timeline" class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border transition-all whitespace-nowrap cursor-pointer">
+                        Timeline
+                    </button>
+                    <button data-view="comics" class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border transition-all whitespace-nowrap cursor-pointer">
+                        Comics
+                    </button>
+                    <button data-view="movies" class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border transition-all whitespace-nowrap cursor-pointer">
+                        Movies &amp; TV
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================= -->
+        <!-- VIEW 1: POWER INDEX (DEFAULT ACTIVE VIEW) -->
+        <!-- ========================================= -->
+        <section id="view-power" class="space-y-5">
+            <!-- Hero Banner -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="text-xs font-display font-semibold uppercase tracking-widest text-marvel-red mb-1">
+                        Definitive Power Hierarchy • Earth-616 &amp; Multiverse
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-marvel-ink leading-none">
+                        Strongest to Weakest
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+                        Search, filter by power tier, sort by rank/score/name, and click any character row to inspect their origin, key abilities, and ranking rationale.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="text-right">
+                        <div class="text-[11px] font-display uppercase tracking-wider text-slate-500">Total Indexed</div>
+                        <div id="powerTotalCount" class="font-display font-bold text-2xl text-marvel-ink leading-none">112</div>
+                    </div>
+                    <div class="h-8 w-px bg-marvel-slateBorder"></div>
+                    <div class="text-right">
+                        <div class="text-[11px] font-display uppercase tracking-wider text-slate-500">Showing</div>
+                        <div id="powerShowingCount" class="font-display font-bold text-2xl text-marvel-red leading-none">112</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-4 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search -->
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="powerSearchInput" type="text" placeholder="Search character, alias, origin, or ability..."
+                               class="w-full pl-9 pr-3 py-2 text-sm bg-marvel-ice border border-marvel-slateBorder rounded-sm text-marvel-ink placeholder-slate-400 focus:outline-none focus:border-marvel-red transition-colors">
+                    </div>
+                    <!-- Sort Toggle -->
+                    <button id="powerSortBtn" class="px-4 py-2 text-xs font-display font-semibold uppercase tracking-wider bg-marvel-ice hover:bg-slate-200 border border-marvel-slateBorder rounded-sm text-marvel-ink transition-colors whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Sort:</span>
+                        <span id="powerSortLabel" class="text-marvel-red">Rank (High→Low)</span>
+                    </button>
+                </div>
+
+                <!-- Tier Filter Pills -->
+                <div id="powerTierPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+            </div>
+
+            <!-- Table / Accordion List -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm shadow-sm overflow-hidden">
+                <!-- Table Header -->
+                <div class="px-4 py-2.5 bg-slate-50 border-b border-marvel-slateBorder grid grid-cols-12 gap-2 sm:gap-4 text-[11px] font-display font-semibold uppercase tracking-wider text-slate-500">
+                    <div class="col-span-2 sm:col-span-1">Rank</div>
+                    <div class="col-span-7 sm:col-span-5">Character</div>
+                    <div class="hidden sm:block sm:col-span-3">Power Tier</div>
+                    <div class="col-span-3 sm:col-span-3 text-right">Score / 100</div>
+                </div>
+                <!-- Dynamic Rows -->
+                <div id="powerList" class="divide-y divide-slate-200"></div>
+                <!-- Empty State -->
+                <div id="powerEmpty" class="hidden py-12 text-center text-sm text-slate-500">
+                    No characters match your search and filter.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- VIEW 2: TIMELINE                          -->
+        <!-- ========================================= -->
+        <section id="view-timeline" class="hidden space-y-5">
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="text-xs font-display font-semibold uppercase tracking-widest text-marvel-red mb-1">
+                        Chronological Lore Archive • Comics, MCU &amp; Multiverse
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-marvel-ink leading-none">
+                        Marvel Universe Timeline
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+                        Explore 22 major chronological eras—from the First Firmament and ancient Earth-616 through modern Krakoa &amp; Blood Hunt, every MCU Phase (1–6), and iconic alternate realities. Click any era to expand its major canonical events.
+                    </p>
+                </div>
+                <div class="text-right shrink-0">
+                    <div class="text-[11px] font-display uppercase tracking-wider text-slate-500">Showing Eras</div>
+                    <div id="timelineCount" class="font-display font-bold text-2xl text-marvel-red leading-none">22</div>
+                </div>
+            </div>
+
+            <!-- Timeline Filter Pills -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-4 shadow-sm">
+                <div id="timelineFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- Timeline Cards -->
+            <div id="timelineList" class="space-y-3"></div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- VIEW 3: COMICS (80 LANDMARK ISSUES/ARCS)  -->
+        <!-- ========================================= -->
+        <section id="view-comics" class="hidden space-y-5">
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="text-xs font-display font-semibold uppercase tracking-widest text-marvel-red mb-1">
+                        Essential Reading • 1939 to 2024
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-marvel-ink leading-none">
+                        Landmark Comics Archive
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+                        80 universe-defining Marvel comics ordered chronologically by release year. Click any comic card to expand its Key Characters, Universe Impact, and Reading Status.
+                    </p>
+                </div>
+                <div class="text-right shrink-0">
+                    <div class="text-[11px] font-display uppercase tracking-wider text-slate-500">Showing Comics</div>
+                    <div id="comicsCount" class="font-display font-bold text-2xl text-marvel-red leading-none">80</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-4 shadow-sm space-y-3">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="comicsSearchInput" type="text" placeholder="Search comic title, year, character, or event..."
+                           class="w-full pl-9 pr-3 py-2 text-sm bg-marvel-ice border border-marvel-slateBorder rounded-sm text-marvel-ink placeholder-slate-400 focus:outline-none focus:border-marvel-red transition-colors">
+                </div>
+                <div id="comicsFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- Comics Grid/List -->
+            <div id="comicsList" class="space-y-2.5"></div>
+            <div id="comicsEmpty" class="hidden bg-white border border-marvel-slateBorder rounded-sm py-12 text-center text-sm text-slate-500">
+                No comics match your search and era filter.
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- VIEW 4: MOVIES & TV (81 TITLES)           -->
+        <!-- ========================================= -->
+        <section id="view-movies" class="hidden space-y-5">
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="text-xs font-display font-semibold uppercase tracking-widest text-marvel-red mb-1">
+                        Complete Watch Guide • MCU, Defenders, ABC/Hulu &amp; Legacy
+                    </div>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-marvel-ink leading-none">
+                        Movies &amp; TV Shows
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+                        Switch instantly between <strong>Release Order</strong> and <strong>Chronological (In-Universe) Order</strong> across Marvel Studios Phases 1–6, the Defenders Saga, ABC/Hulu shows, Special Presentations, Animation, and Legacy/Multiverse films.
+                    </p>
+                </div>
+                <div class="text-right shrink-0">
+                    <div class="text-[11px] font-display uppercase tracking-wider text-slate-500">Showing Titles</div>
+                    <div id="moviesCount" class="font-display font-bold text-2xl text-marvel-red leading-none">81</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="bg-white border border-marvel-slateBorder rounded-sm p-4 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="moviesSearchInput" type="text" placeholder="Search movie, show, year, or phase..."
+                               class="w-full pl-9 pr-3 py-2 text-sm bg-marvel-ice border border-marvel-slateBorder rounded-sm text-marvel-ink placeholder-slate-400 focus:outline-none focus:border-marvel-red transition-colors">
+                    </div>
+                    <!-- Order Toggle Switch -->
+                    <div class="inline-flex rounded-sm border border-marvel-slateBorder bg-marvel-ice p-0.5 shrink-0">
+                        <button id="orderReleaseBtn" class="px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+                            Release Order
+                        </button>
+                        <button id="orderChronoBtn" class="px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+                            Chronological
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase / Category Filter Pills -->
+                <div id="moviesFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- Movies List -->
+            <div id="moviesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="moviesEmpty" class="hidden bg-white border border-marvel-slateBorder rounded-sm py-12 text-center text-sm text-slate-500">
+                No movies or TV shows match your search and filter.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-marvel-slateBorder bg-white mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="font-display uppercase tracking-wider font-semibold text-slate-700">
+                MARVEL // POWER INDEX — Minimalist Fan Encyclopedia
+            </div>
+            <div>
+                All characters, comics &amp; titles belong to Marvel Entertainment / Disney. Monogram avatars used for clean, copyright-safe display.
+            </div>
+        </div>
+    </footer>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // ============================================================
+        // 1. CHARACTERS DATASET (112 MARVEL CHARACTERS)
+        // ============================================================
+        const CHARACTERS = [
+            { rank: 1, name: "The One Above All", alias: "TOAA / Supreme Creator", score: 100.0, tier: "Omnipotent & Cosmic", origin: "Beyond the Multiverse", abilities: "True omnipotence, omniscience, omnipresence, absolute creation and erasure.", rationale: "The literal supreme being of Marvel Comics; sits above every cosmos, abstract, and narrative plane." },
+            { rank: 2, name: "The Living Tribunal", alias: "Judge of the Multiverse", score: 99.0, tier: "Omnipotent & Cosmic", origin: "Created by TOAA", abilities: "Multiversal judgment, nigh-omnipotence, can nullify Infinity Gauntlets across realities.", rationale: "Second only to The One Above All; safeguards the balance of the entire multiverse." },
+            { rank: 3, name: "Beyonder (Pre-Retcon)", alias: "The One from Beyond", score: 98.5, tier: "Omnipotent & Cosmic", origin: "The Beyond Realm", abilities: "Reality warping on a multiversal scale, effortless defeat of Abstracts.", rationale: "Once described as millions of times more powerful than the entire multiverse combined." },
+            { rank: 4, name: "Molecule Man", alias: "Owen Reece", score: 98.0, tier: "Omnipotent & Cosmic", origin: "Earth-616 (Accident)", abilities: "Total molecular & multiversal reality control, key to Battleworld.", rationale: "Served as the conduit of the Beyonders' power; literally held the eighth cosmos together." },
+            { rank: 5, name: "Franklin Richards", alias: "Tattletale / Creator", score: 97.5, tier: "Omnipotent & Cosmic", origin: "Earth-616 (Mutant/Cosmic)", abilities: "Pocket universe creation, reality manipulation, future herald of Galactus.", rationale: "Rebuilt the entire multiverse alongside his family after Secret Wars (2015)." },
+            { rank: 6, name: "Eternity", alias: "Embodiment of Time", score: 97.0, tier: "Abstracts & Elders", origin: "Eighth Cosmos", abilities: "Omnipresence within time, cosmic manipulation, abstract existence.", rationale: "The living embodiment of the universe and multiverse itself." },
+            { rank: 7, name: "Infinity", alias: "Embodiment of Space", score: 97.0, tier: "Abstracts & Elders", origin: "Eighth Cosmos", abilities: "Spatial omnipresence, twin counterpart to Eternity.", rationale: "Together with Eternity, defines the entire fabric of space-time." },
+            { rank: 8, name: "Death", alias: "Mistress Death", score: 96.5, tier: "Abstracts & Elders", origin: "Cosmic Abstract", abilities: "Control over life, death, souls, and cosmic entropy.", rationale: "Unstoppable abstract force worshipped by Thanos; equal to Eternity." },
+            { rank: 9, name: "Oblivion", alias: "The Void", score: 96.5, tier: "Abstracts & Elders", origin: "Before Creation", abilities: "Absolute nothingness, erasure of existence, avatar Chaos King.", rationale: "Exists outside the multiverse; represents the inevitable end of all things." },
+            { rank: 10, name: "Phoenix Force", alias: "White Crown Phoenix", score: 96.0, tier: "Abstracts & Elders", origin: "White Hot Room", abilities: "Nexus of all psionic energy, cosmic rebirth, erasure of timelines.", rationale: "In its White Crown state, it transcends even standard multiversal abstracts." },
+            { rank: 11, name: "Chaos King", alias: "Amatsu-Mikaboshi", score: 95.5, tier: "Abstracts & Elders", origin: "Japanese Pantheon / Oblivion", abilities: "Destroyed 98.76% of the multiverse during Chaos War.", rationale: "An aspect of Oblivion who nearly erased all of existence." },
+            { rank: 12, name: "Abraxas", alias: "Destroyer of Worlds", score: 95.0, tier: "Abstracts & Elders", origin: "Eternity's Shadow", abilities: "Multiversal destruction, slaying Galactus variants.", rationale: "Required the Ultimate Nullifier to halt his rampage across realities." },
+            { rank: 13, name: "Celestials (Arishem)", alias: "Space Gods", score: 94.5, tier: "Abstracts & Elders", origin: "First Firmament", abilities: "Planetary judgment, cosmic creation, armor impervious to most beings.", rationale: "Prime architects of life across the cosmos; effortlessly overpower Skyfathers." },
+            { rank: 14, name: "Galactus", alias: "Devourer of Worlds", score: 94.0, tier: "Abstracts & Elders", origin: "Taa (Sixth Cosmos)", abilities: "Power Cosmic, matter transmutation, cosmic awareness, energy absorption.", rationale: "A fundamental necessity of the universe; balances Eternity and Death." },
+            { rank: 15, name: "Cyttorak", alias: "Crimson Cosmos Lord", score: 93.5, tier: "Abstracts & Elders", origin: "Crimson Cosmos", abilities: "Virtually limitless mystical energy, powers Juggernaut.", rationale: "Inside his realm, Cyttorak rivals full cosmic abstracts." },
+            { rank: 16, name: "Shuma-Gorath", alias: "Lord of Chaos", score: 93.0, tier: "Abstracts & Elders", origin: "Chaos Dimension", abilities: "Old One magic, dimension-conquering telepathy and invulnerability.", rationale: "Rules hundreds of realities; terrified even Doctor Strange at his peak." },
+            { rank: 17, name: "Knull", alias: "King in Black", score: 92.5, tier: "Abstracts & Elders", origin: "Primordial Abyss", abilities: "Created All-Black the Necrosword, symbiote hive god, slew Celestials.", rationale: "Existed before light; decapitated a Celestial and conquered Earth." },
+            { rank: 18, name: "Dormammu", alias: "Lord of the Dark Dimension", score: 92.0, tier: "Abstracts & Elders", origin: "Faltine Race", abilities: "Nigh-infinite mystic energy, dimensional conquest.", rationale: "Can merge entire universes into the Dark Dimension." },
+            { rank: 19, name: "Mephisto", alias: "Lord of Hell", score: 91.0, tier: "Abstracts & Elders", origin: "Hell Dimension", abilities: "Reality warping in his realm, soul contracts, time manipulation.", rationale: "Master manipulator who routinely trades blows with Galactus in Hell." },
+            { rank: 20, name: "Scarlet Witch", alias: "Wanda Maximoff", score: 90.5, tier: "Skyfathers & Omega", origin: "Earth-616 (Nexus Being)", abilities: "Chaos Magic, probability & multiversal reality rewriting.", rationale: "Uttered 'No More Mutants' and rewrote reality across the multiverse." },
+            { rank: 21, name: "Jean Grey (Phoenix)", alias: "Marvel Girl / Phoenix", score: 90.0, tier: "Skyfathers & Omega", origin: "Earth-616 (Omega Mutant)", abilities: "Omega-level telepathy and telekinesis, Phoenix host.", rationale: "Even without the full White Crown, she is an unmatched psionic force." },
+            { rank: 22, name: "Legion", alias: "David Haller", score: 89.5, tier: "Skyfathers & Omega", origin: "Earth-616 (Omega Mutant)", abilities: "Thousands of alternate personalities, each with an Omega-level power.", rationale: "Capable of erasing himself from existence and warping time." },
+            { rank: 23, name: "Odin", alias: "All-Father of Asgard", score: 89.0, tier: "Skyfathers & Omega", origin: "Asgard", abilities: "Odinforce, cosmic energy blasts, reality alteration, longevity.", rationale: "Top-tier Skyfather capable of shattering galaxies in battle." },
+            { rank: 24, name: "Zeus", alias: "King of Olympus", score: 88.5, tier: "Skyfathers & Omega", origin: "Olympus", abilities: "Immense godlike strength, lightning manipulation, immortality.", rationale: "Direct rival to Odin in raw Skyfather power." },
+            { rank: 25, name: "Thor (All-Father)", alias: "God of Thunder", score: 88.0, tier: "Skyfathers & Omega", origin: "Asgard", abilities: "Mjolnir, Odinforce, weather control, planetary+ strength.", rationale: "Inherited the Odinforce and regularly surpasses his father's feats." },
+            { rank: 26, name: "Gorr the God Butcher", alias: "Wielder of All-Black", score: 87.5, tier: "Skyfathers & Omega", origin: "Unnamed Alien Planet", abilities: "All-Black the Necrosword, god-slaying shadow constructs.", rationale: "Simultaneously fought three versions of Thor across time." },
+            { rank: 27, name: "Doctor Strange", alias: "Sorcerer Supreme", score: 87.0, tier: "Skyfathers & Omega", origin: "Earth-616 (Human Mystic)", abilities: "Eldritch magic, Astral projection, artifacts of the Vishanti.", rationale: "Earth's premier magical defender who routinely halts cosmic gods." },
+            { rank: 28, name: "Doctor Doom", alias: "Victor von Doom", score: 86.5, tier: "Skyfathers & Omega", origin: "Latveria", abilities: "Supreme genius, mystic arts, vibranium-plated armor, siphoning tech.", rationale: "Has stolen the powers of Galactus, the Silver Surfer, and the Beyonders." },
+            { rank: 29, name: "Thanos", alias: "The Mad Titan", score: 86.0, tier: "Skyfathers & Omega", origin: "Titan (Eternal/Deviant)", abilities: "Cosmic strength, genius intellect, energy blasts, supreme durability.", rationale: "Without the Gauntlet he still tanks Silver Surfer and Thor easily." },
+            { rank: 30, name: "Silver Surfer", alias: "Norrin Radd", score: 85.5, tier: "Skyfathers & Omega", origin: "Zenn-La", abilities: "Power Cosmic, FTL travel, matter manipulation, cosmic blasts.", rationale: "The gold standard of Galactus's heralds." },
+            { rank: 31, name: "Sentry", alias: "Robert Reynolds / The Void", score: 85.0, tier: "Skyfathers & Omega", origin: "Earth-616 (Golden Serum)", abilities: "Power of a million exploding suns, molecular reconstitution.", rationale: "Tore Ares in half and stalemated World Breaker Hulk." },
+            { rank: 32, name: "Blue Marvel", alias: "Adam Brashear", score: 84.5, tier: "Skyfathers & Omega", origin: "Earth-616 (Antimatter)", abilities: "Antimatter manipulation, Superman-tier strength, super-genius.", rationale: "Routinely takes on Sentry-level threats and cosmic entities." },
+            { rank: 33, name: "Hela", alias: "Goddess of Death", score: 84.0, tier: "Skyfathers & Omega", origin: "Hel / Niflheim", abilities: "Necromancy, death touch, vast Asgardian strength.", rationale: "Rules the dead of Asgard and rivals Thor in combat." },
+            { rank: 34, name: "Vulcan", alias: "Gabriel Summers", score: 83.5, tier: "Skyfathers & Omega", origin: "Earth-616 (Omega Mutant)", abilities: "Absorbs and manipulates virtually any energy type.", rationale: "Conquered the Shi'ar Empire and fought Black Bolt." },
+            { rank: 35, name: "Adam Warlock", alias: "Avatar of Life", score: 83.0, tier: "Skyfathers & Omega", origin: "The Enclave", abilities: "Quantum magic, Soul Gem mastery, cosmic awareness.", rationale: "Central figure in almost every Infinity Gauntlet saga." },
+            { rank: 36, name: "Gladiator", alias: "Kallark", score: 82.5, tier: "Skyfathers & Omega", origin: "Strontia", abilities: "Confidence-fueled planetary strength, heat beams, FTL flight.", rationale: "Praetor of the Shi'ar Imperial Guard; scales with his self-belief." },
+            { rank: 37, name: "Hyperion", alias: "Marcus Milton", score: 82.0, tier: "Skyfathers & Omega", origin: "Earth-13034 (Eternal)", abilities: "Cosmic radiation strength, atomic vision, flight.", rationale: "Held two colliding universes apart briefly during an Incursion." },
+            { rank: 38, name: "Beta Ray Bill", alias: "Korbinite Warrior", score: 81.5, tier: "Heavy Hitters", origin: "Korbin", abilities: "Stormbreaker, Thor-tier physical strength, lightning control.", rationale: "One of the very few mortals worthy enough to defeat Thor fairly." },
+            { rank: 39, name: "Hulk", alias: "Bruce Banner", score: 81.0, tier: "Heavy Hitters", origin: "Earth-616 (Gamma)", abilities: "Limitless rage-based strength, rapid regeneration, gamma bursts.", rationale: "World Breaker Hulk fractured tectonic plates with a single step." },
+            { rank: 40, name: "Magneto", alias: "Erik Lehnsherr", score: 80.5, tier: "Heavy Hitters", origin: "Earth-616 (Omega Mutant)", abilities: "Total control over electromagnetic spectrum & planetary fields.", rationale: "Master of Magnetism capable of ripping adamantium from Wolverine." },
+            { rank: 41, name: "Apocalypse", alias: "En Sabah Nur", score: 80.0, tier: "Heavy Hitters", origin: "Ancient Egypt", abilities: "Molecular self-control, Celestial tech armor, psionics.", rationale: "One of the earliest and most relentless mutants to ever live." },
+            { rank: 42, name: "Ultron", alias: "Sentient AI", score: 79.5, tier: "Heavy Hitters", origin: "Created by Hank Pym", abilities: "Primary Adamantium body, hive-mind upgrades, encephalo-ray.", rationale: "Regularly requires the entire Avengers roster to defeat." },
+            { rank: 43, name: "Kang the Conqueror", alias: "Nathaniel Richards", score: 79.0, tier: "Heavy Hitters", origin: "31st Century", abilities: "Time-travel mastery, 40th-century weaponry, infinite variants.", rationale: "Conquered countless timelines through superior tech and strategy." },
+            { rank: 44, name: "Black Bolt", alias: "Blackagar Boltagon", score: 78.5, tier: "Heavy Hitters", origin: "Attilan (Inhuman)", abilities: "Quasi-sonic scream capable of shattering planets, flight.", rationale: "A single whisper can level cities and harm Thanos." },
+            { rank: 45, name: "Captain Marvel", alias: "Carol Danvers", score: 78.0, tier: "Heavy Hitters", origin: "Earth-616 (Kree/Human)", abilities: "Binary cosmic energy absorption, flight, super-strength.", rationale: "Can reignite stars when tapping into her full Binary form." },
+            { rank: 46, name: "Nova Prime", alias: "Richard Rider", score: 77.5, tier: "Heavy Hitters", origin: "Earth-616 (Xandar)", abilities: "Entire Xandarian Worldmind, gravimetric blasts, FTL flight.", rationale: "The hero of the Annihilation Wave; tore Annihilus inside out." },
+            { rank: 47, name: "Storm", alias: "Ororo Munroe", score: 77.0, tier: "Heavy Hitters", origin: "Earth-616 (Omega Mutant)", abilities: "Omega-level atmospheric, cosmic storm & lightning control.", rationale: "Regent of Arakko and revered as a goddess across the cosmos." },
+            { rank: 48, name: "Iceman", alias: "Bobby Drake", score: 76.5, tier: "Heavy Hitters", origin: "Earth-616 (Omega Mutant)", abilities: "Thermokinetic control to absolute zero, moisture reformation.", rationale: "Virtually unkillable Omega-level mutant who can freeze Hell." },
+            { rank: 49, name: "Ghost Rider", alias: "Johnny Blaze", score: 76.0, tier: "Heavy Hitters", origin: "Earth-616 (Zarathos)", abilities: "Hellfire, Penance Stare, regenerative chain combat.", rationale: "Powered by the Spirit of Vengeance, nearly unstoppable physically." },
+            { rank: 50, name: "Hercules", alias: "Prince of Power", score: 75.5, tier: "Heavy Hitters", origin: "Olympus", abilities: "Equal to Thor in raw hand-to-hand strength, immortality.", rationale: "Legendary grappling champion of the Marvel Universe." },
+            { rank: 51, name: "Ares", alias: "God of War", score: 75.0, tier: "Heavy Hitters", origin: "Olympus", abilities: "Olympian strength, master of all weapons, battle rage.", rationale: "Fearsome war god with thousands of years of combat mastery." },
+            { rank: 52, name: "Ikaris", alias: "Prime Eternal", score: 74.5, tier: "Heavy Hitters", origin: "Earth-616 (Eternal)", abilities: "Cosmic eye beams, super-strength, flight, immortality.", rationale: "Top warrior among the Eternals." },
+            { rank: 53, name: "Juggernaut", alias: "Cain Marko", score: 74.0, tier: "Heavy Hitters", origin: "Crimson Gem of Cyttorak", abilities: "Unstoppable momentum, mystic forcefield, vast strength.", rationale: "Once he starts running, virtually nothing can stop him." },
+            { rank: 54, name: "Red Hulk", alias: "Thaddeus Ross", score: 73.5, tier: "Heavy Hitters", origin: "Earth-616 (Gamma)", abilities: "Energy absorption, radiates extreme heat, tactical mind.", rationale: "Combined Hulk strength with a ruthless military general's intellect." },
+            { rank: 55, name: "Abomination", alias: "Emil Blonsky", score: 72.5, tier: "Heavy Hitters", origin: "Earth-616 (Gamma)", abilities: "Permanent gamma strength exceeding base Hulk, durability.", rationale: "Does not scale with rage, but starts far stronger than calm Hulk." },
+            { rank: 56, name: "Professor X", alias: "Charles Xavier", score: 72.0, tier: "Heavy Hitters", origin: "Earth-616 (Mutant)", abilities: "Master telepath, mind control, astral combat.", rationale: "Arguably the most skilled telepath on Earth." },
+            { rank: 57, name: "Emma Frost", alias: "White Queen", score: 71.0, tier: "Heavy Hitters", origin: "Earth-616 (Mutant)", abilities: "World-class telepathy, organic diamond skin form.", rationale: "Combines lethal psychic precision with indestructible defense." },
+            { rank: 58, name: "Magik", alias: "Illyana Rasputin", score: 70.5, tier: "Heavy Hitters", origin: "Limbo / Earth-616", abilities: "Stepping discs teleportation, Soulsword, sorcery.", rationale: "Ruler of Limbo and vital X-Men powerhouse." },
+            { rank: 59, name: "Invisible Woman", alias: "Sue Storm", score: 70.0, tier: "Heavy Hitters", origin: "Earth-616 (Cosmic Rays)", abilities: "Invisibility, forcefields strong enough to block Celestials.", rationale: "Often recognized as the most dangerous member of the Fantastic Four." },
+            { rank: 60, name: "Human Torch", alias: "Johnny Storm", score: 69.0, tier: "Heavy Hitters", origin: "Earth-616 (Cosmic Rays)", abilities: "Pyrokinesis, flight, Nova Flame temperatures.", rationale: "His supernova blast reaches the heat of a star." },
+            { rank: 61, name: "The Thing", alias: "Ben Grimm", score: 68.5, tier: "Heavy Hitters", origin: "Earth-616 (Cosmic Rays)", abilities: "Rock-like hide, class-100 strength, unbreakable willpower.", rationale: "Has gone toe-to-toe with Hulk and Champion of the Universe." },
+            { rank: 62, name: "She-Hulk", alias: "Jennifer Walters", score: 68.0, tier: "Heavy Hitters", origin: "Earth-616 (Gamma)", abilities: "Gamma-enhanced strength, retains full genius legal mind.", rationale: "A powerhouse Avenger and fierce brawler." },
+            { rank: 63, name: "Colossus", alias: "Piotr Rasputin", score: 67.0, tier: "Heavy Hitters", origin: "Earth-616 (Mutant)", abilities: "Organic steel transformation, immense strength & durability.", rationale: "The X-Men's classic tank." },
+            { rank: 64, name: "Rogue", alias: "Anna Marie", score: 66.5, tier: "Heavy Hitters", origin: "Earth-616 (Mutant)", abilities: "Absorbs memories, life force, and powers via touch.", rationale: "Has permanently retained Wonder Man/Ms. Marvel strength tiers." },
+            { rank: 65, name: "Namor", alias: "The Sub-Mariner", score: 66.0, tier: "Heavy Hitters", origin: "Atlantis (Mutant/Hybrid)", abilities: "Aquatic strength, flight, trident mastery, durability.", rationale: "Dramatically stronger when hydrated; rival to Thing and Hulk." },
+            { rank: 66, name: "Iron Man", alias: "Tony Stark", score: 65.5, tier: "Enhanced & Tech", origin: "Earth-616 (Human Genius)", abilities: "Advanced armored suits, repulsors, AI targeting, prep genius.", rationale: "His Buster armors let a mortal clash with gods." },
+            { rank: 67, name: "Vision", alias: "Synthezoid", score: 65.0, tier: "Enhanced & Tech", origin: "Created by Ultron", abilities: "Density control, phasing, solar forehead beam, flight.", rationale: "Versatile Avenger capable of phasing right through opponents." },
+            { rank: 68, name: "Cable", alias: "Nathan Summers", score: 64.5, tier: "Enhanced & Tech", origin: "Future Timeline (Mutant)", abilities: "Telekinesis, telepathy, cybernetics, future weaponry.", rationale: "Son of Cyclops and Madelyne Pryor; battle-hardened soldier." },
+            { rank: 69, name: "Mister Fantastic", alias: "Reed Richards", score: 64.0, tier: "Enhanced & Tech", origin: "Earth-616 (Cosmic Rays)", abilities: "Extreme elasticity, smartest man in the Marvel Universe.", rationale: "Defeats cosmic gods like Galactus with intellect and prep." },
+            { rank: 70, name: "War Machine", alias: "James Rhodes", score: 63.0, tier: "Enhanced & Tech", origin: "Earth-616 (USAF)", abilities: "Heavily weaponized Stark armor, gatling gun, missiles.", rationale: "Pure military firepower wrapped in Iron Man tech." },
+            { rank: 71, name: "Carnage", alias: "Cletus Kasady", score: 62.5, tier: "Enhanced & Tech", origin: "Earth-616 (Symbiote)", abilities: "Symbiote weapons, extreme speed, strength above Venom & Spidey.", rationale: "Requires both Spider-Man and Venom to stop reliably." },
+            { rank: 72, name: "Venom", alias: "Eddie Brock", score: 61.5, tier: "Enhanced & Tech", origin: "Earth-616 (Symbiote)", abilities: "Symbiote webbing, shapeshifting, immune to Spider-Sense.", rationale: "Deadly anti-hero with massive strength and regeneration." },
+            { rank: 73, name: "Cyclops", alias: "Scott Summers", score: 60.5, tier: "Enhanced & Tech", origin: "Earth-616 (Mutant)", abilities: "Concussive optic blasts, master field tactician.", rationale: "His beams punch through Sentinels and mountains." },
+            { rank: 74, name: "Spider-Man", alias: "Peter Parker", score: 60.0, tier: "Enhanced & Tech", origin: "Earth-616 (Radioactive Spider)", abilities: "Super-strength (10+ tons), Spider-Sense, genius intellect, webbing.", rationale: "Holds back constantly; one of the best agile fighters alive." },
+            { rank: 75, name: "Miles Morales", alias: "Spider-Man (Brooklyn)", score: 59.0, tier: "Enhanced & Tech", origin: "Earth-1610 / 616", abilities: "Spider-powers plus Venom Blast bio-electricity and camouflage.", rationale: "Brings unique stealth and paralyzing shock abilities." },
+            { rank: 76, name: "Spider-Gwen", alias: "Ghost-Spider", score: 58.0, tier: "Enhanced & Tech", origin: "Earth-65", abilities: "Spider-strength, agility, Spider-Sense, multiversal travel.", rationale: "Swift, adaptable Spider-Verse hero." },
+            { rank: 77, name: "Wolverine", alias: "Logan / James Howlett", score: 57.5, tier: "Enhanced & Tech", origin: "Canada (Mutant)", abilities: "Adamantium skeleton & claws, rapid healing factor, berserker rage.", rationale: "Can survive blows that would kill almost any other hero." },
+            { rank: 78, name: "Black Panther", alias: "T'Challa", score: 57.0, tier: "Enhanced & Tech", origin: "Wakanda", abilities: "Heart-Shaped Herb, vibranium habit, King of the Dead, genius.", rationale: "Blends peak physical prowess with the most advanced tech on Earth." },
+            { rank: 79, name: "Deadpool", alias: "Wade Wilson", score: 56.5, tier: "Enhanced & Tech", origin: "Weapon X", abilities: "Hyper-accelerated healing, master marksman, fourth-wall awareness.", rationale: "Virtually impossible to kill permanently." },
+            { rank: 80, name: "Gambit", alias: "Remy LeBeau", score: 55.5, tier: "Enhanced & Tech", origin: "New Orleans (Mutant)", abilities: "Kinetic charging (explosive cards/staff), agility, charm.", rationale: "Deceptively lethal mid-range fighter." },
+            { rank: 81, name: "Nightcrawler", alias: "Kurt Wagner", score: 54.5, tier: "Enhanced & Tech", origin: "Germany (Mutant)", abilities: "BAMF teleportation, prehensile tail, wall-crawling, swordsmanship.", rationale: "Nightmare opponent for anyone relying on slow heavy hits." },
+            { rank: 82, name: "Ms. Marvel", alias: "Kamala Khan", score: 54.0, tier: "Enhanced & Tech", origin: "Jersey City (Inhuman/Mutant)", abilities: "Embiggening shapeshift, healing factor, optimism.", rationale: "Flexible brawler who routinely punches above her weight." },
+            { rank: 83, name: "Luke Cage", alias: "Power Man", score: 53.5, tier: "Enhanced & Tech", origin: "Harlem (Experiment)", abilities: "Unbreakable skin, superhuman strength, street brawler.", rationale: "Bulletproof anchor of the Defenders." },
+            { rank: 84, name: "Iron Fist", alias: "Danny Rand", score: 53.0, tier: "Enhanced & Tech", origin: "K'un-Lun", abilities: "Master martial artist, chi-charged Iron Fist punch.", rationale: "His focused strike can shatter trains and knock out Colossus." },
+            { rank: 85, name: "Blade", alias: "Eric Brooks", score: 52.5, tier: "Enhanced & Tech", origin: "Dhampir", abilities: "Daywalker strength, vampire immunities, sword mastery.", rationale: "Earth's deadliest supernatural hunter." },
+            { rank: 86, name: "Ant-Man", alias: "Scott Lang", score: 52.0, tier: "Enhanced & Tech", origin: "Earth-616 (Pym Particles)", abilities: "Size manipulation (subatomic to giant), insect control.", rationale: "Deceptively powerful thanks to Pym Particle physics." },
+            { rank: 87, name: "Doctor Octopus", alias: "Otto Octavius", score: 51.5, tier: "Enhanced & Tech", origin: "Earth-616 (Genius)", abilities: "Four titanium-steel tentacles, brilliant scientific mind.", rationale: "Classic Spider-Man nemesis who once took over Peter's body." },
+            { rank: 88, name: "Green Goblin", alias: "Norman Osborn", score: 51.0, tier: "Enhanced & Tech", origin: "Oscorp (Goblin Serum)", abilities: "Super-strength, glider, pumpkin bombs, ruthless intellect.", rationale: "Spider-Man's most personal and dangerous arch-enemy." },
+            { rank: 89, name: "Jessica Jones", alias: "Jewel / Knightress", score: 50.0, tier: "Enhanced & Tech", origin: "Earth-616 (Radiation)", abilities: "Superhuman strength, durability, rough flight, detective skill.", rationale: "Stronger than most street-level heroes." },
+            { rank: 90, name: "Captain America", alias: "Steve Rogers", score: 49.0, tier: "Street & Human", origin: "Brooklyn (Super Soldier)", abilities: "Peak human stats, vibranium shield, unmatched leadership.", rationale: "The moral compass and greatest tactician of the Avengers." },
+            { rank: 91, name: "Winter Soldier", alias: "Bucky Barnes", score: 48.0, tier: "Street & Human", origin: "Brooklyn / Hydra", abilities: "Bionic arm, assassin training, marksmanship.", rationale: "Deadly mirror to Captain America." },
+            { rank: 92, name: "Moon Knight", alias: "Marc Spector", score: 47.0, tier: "Street & Human", origin: "Avatar of Khonshu", abilities: "Peak conditioning, crescent darts, high pain tolerance.", rationale: "Even Taskmaster refuses to copy his reckless fighting style." },
+            { rank: 93, name: "Taskmaster", alias: "Tony Masters", score: 46.5, tier: "Street & Human", origin: "Earth-616 (Photographic Reflexes)", abilities: "Instantly mimics any physical fighting style he sees.", rationale: "Master mercenary trained to fight Avengers one-on-one." },
+            { rank: 94, name: "Daredevil", alias: "Matt Murdock", score: 46.0, tier: "Street & Human", origin: "Hell's Kitchen (Radioactive)", abilities: "Radar sense, superhuman agility, billy club mastery.", rationale: "The Man Without Fear; king of street-level martial arts." },
+            { rank: 95, name: "Gamora", alias: "Deadliest Woman in Galaxy", score: 45.5, tier: "Street & Human", origin: "Zen-Whoberi", abilities: "Cybernetic enhancements, supreme swordswoman.", rationale: "Adopted and trained by Thanos himself." },
+            { rank: 96, name: "Star-Lord", alias: "Peter Quill", score: 44.5, tier: "Street & Human", origin: "Earth / Spartoi", abilities: "Element Guns, jet boots, cosmic street smarts.", rationale: "Leader of the Guardians of the Galaxy." },
+            { rank: 97, name: "Rocket Raccoon", alias: "Subject 89P13", score: 44.0, tier: "Street & Human", origin: "Halfworld", abilities: "Heavy ordnance genius, tactical engineering, agility.", rationale: "Builds moon-busting weapons from scrap." },
+            { rank: 98, name: "Falcon", alias: "Sam Wilson", score: 43.5, tier: "Street & Human", origin: "Harlem", abilities: "Exo-7 wings, Redwing drone, Captain America shield training.", rationale: "Skilled aerial combatant and trusted Avenger." },
+            { rank: 99, name: "Mysterio", alias: "Quentin Beck", score: 43.0, tier: "Street & Human", origin: "Hollywood FX", abilities: "Master illusionist, hallucinogenic gas, holographic tech.", rationale: "Relies on deception—famously tricked Wolverine." },
+            { rank: 100, name: "Black Widow", alias: "Natasha Romanoff", score: 42.5, tier: "Street & Human", origin: "Red Room", abilities: "Espionage, Widow's Bite, elite martial arts, peak agility.", rationale: "One of the deadliest spies on Earth." },
+            { rank: 101, name: "Hawkeye", alias: "Clint Barton", score: 42.0, tier: "Street & Human", origin: "Iowa (Circus/S.H.I.E.L.D.)", abilities: "Impossible accuracy, trick arrows, combat improvisation.", rationale: "Never misses; keeps up with gods through pure skill." },
+            { rank: 102, name: "The Punisher", alias: "Frank Castle", score: 41.5, tier: "Street & Human", origin: "USMC", abilities: "Weapons mastery, guerrilla warfare, relentless grit.", rationale: "A one-man war against organized crime." },
+            { rank: 103, name: "Kingpin", alias: "Wilson Fisk", score: 41.0, tier: "Street & Human", origin: "Hell's Kitchen", abilities: "Pure muscle mass, ruthless crime empire, combat cunning.", rationale: "Deceptively strong; can crush men's skulls barehanded." },
+            { rank: 104, name: "Elektra", alias: "Elektra Natchios", score: 40.5, tier: "Street & Human", origin: "Greece (The Hand)", abilities: "Master assassin, twin sais, ninja stealth.", rationale: "Deadliest kunoichi in the Marvel Universe." },
+            { rank: 105, name: "Bullseye", alias: "Lester", score: 40.0, tier: "Street & Human", origin: "Earth-616", abilities: "Turns any object into a lethal projectile, adamantium spine.", rationale: "Deadlier with a paperclip than most are with a rifle." },
+            { rank: 106, name: "Shang-Chi", alias: "Master of Kung Fu", score: 39.5, tier: "Street & Human", origin: "China", abilities: "Peak human martial arts (unarmed mastery).", rationale: "Considered the finest pure martial artist on Earth." },
+            { rank: 107, name: "Nick Fury", alias: "Director of S.H.I.E.L.D.", score: 38.0, tier: "Street & Human", origin: "New York", abilities: "Ultimate spycraft, Infinity Formula longevity, prep.", rationale: "Knows every secret in the superhero community." },
+            { rank: 108, name: "Agent Maria Hill", alias: "Deputy Director", score: 35.0, tier: "Street & Human", origin: "S.H.I.E.L.D.", abilities: "Tactical command, firearm mastery, intel analysis.", rationale: "Backbone of S.H.I.E.L.D. operations." },
+            { rank: 109, name: "Phil Coulson", alias: "Agent of S.H.I.E.L.D.", score: 33.0, tier: "Street & Human", origin: "S.H.I.E.L.D.", abilities: "Field command, loyalty, comic-book enthusiasm.", rationale: "The glue that united the original MCU Avengers." },
+            { rank: 110, name: "J. Jonah Jameson", alias: "Editor-in-Chief", score: 20.0, tier: "Street & Human", origin: "Daily Bugle", abilities: "Loud voice, relentless slander of Spider-Man.", rationale: "Zero superpowers, maximum newspaper volume." },
+            { rank: 111, name: "Aunt May", alias: "May Parker", score: 15.0, tier: "Street & Human", origin: "Forest Hills, Queens", abilities: "Wheatcakes, unconditional wisdom and kindness.", rationale: "The moral heart keeping Peter Parker grounded." },
+            { rank: 112, name: "Howard the Duck", alias: "Quack-Fu Master", score: 12.0, tier: "Street & Human", origin: "Duckworld", abilities: "Quack-Fu, sarcasm, cigar smoking.", rationale: "Trapped in a world he never made." }
+        ];
+
+        const POWER_TIERS = [
+            "All",
+            "Omnipotent & Cosmic",
+            "Abstracts & Elders",
+            "Skyfathers & Omega",
+            "Heavy Hitters",
+            "Enhanced & Tech",
+            "Street & Human"
+        ];
+
+        // ============================================================
+        // 2. TIMELINES DATASET (22 DETAILED ERAS)
+        // ============================================================
+        const TIMELINES = [
+            {
+                id: "t1", category: "Cosmic & Ancient", era: "The Beginning of Time", title: "The First Firmament & Eight Cosmos",
+                summary: "The birth of the original singular universe, its shattering, and the cycle of rebirth leading to the Eighth Cosmos (modern Marvel).",
+                events: [
+                    "The First Firmament creates the Celestials, who rebel and shatter it into the first Multiverse.",
+                    "Birth of the Abstracts: Eternity, Infinity, Death, and Oblivion.",
+                    "Galan of Taa survives the Sixth Cosmos collapse and becomes Galactus in the Seventh."
+                ]
+            },
+            {
+                id: "t2", category: "Cosmic & Ancient", era: "Millions of Years Ago", title: "Ancient Earth, Celestials & Deviants",
+                summary: "Celestials visit prehistoric Earth, experimenting on early hominids to create Eternals, Deviants, and latent mutant genes.",
+                events: [
+                    "The First Host of Celestials arrives on Earth.",
+                    "Creation of the immortal Eternals and the chaotic Deviants.",
+                    "Odin defeats the Fallen Celestial and helps form the Avengers of 1,000,000 BC."
+                ]
+            },
+            {
+                id: "t3", category: "Cosmic & Ancient", era: "10,000 BC – 3000 BC", title: "Rise of Atlantis, Wakanda & Apocalypse",
+                summary: "Ancient civilizations flourish around vibranium meteorites, sunken kingdoms, and the birth of the first mutant warlord.",
+                events: [
+                    "A vibranium meteorite strikes Africa, giving rise to the nation of Wakanda.",
+                    "Atlantis sinks beneath the ocean during the Great Cataclysm.",
+                    "En Sabah Nur (Apocalypse) is born in Ancient Egypt and discovers Celestial tech."
+                ]
+            },
+            {
+                id: "t4", category: "Earth-616 Comics", era: "1939 – 1945", title: "The Golden Age & World War II",
+                summary: "The dawn of Marvel's first heroes fighting fascism alongside the Allies.",
+                events: [
+                    "Original Human Torch and Namor debut (Marvel Comics #1, 1939).",
+                    "Steve Rogers receives the Super Soldier Serum and becomes Captain America (1941).",
+                    "The Invaders fight the Red Skull; Cap is frozen in Arctic ice at war's end."
+                ]
+            },
+            {
+                id: "t5", category: "Earth-616 Comics", era: "1961 – 1969", title: "The Silver Age (Birth of Marvel)",
+                summary: "Stan Lee and Jack Kirby launch the modern interconnected Marvel Universe.",
+                events: [
+                    "The Fantastic Four gain cosmic powers (1961).",
+                    "Debuts of Spider-Man, Hulk, Thor, Iron Man, X-Men, and Daredevil.",
+                    "The Avengers form and thaw Captain America from the ice (1963–64).",
+                    "Galactus and the Silver Surfer arrive on Earth (1966)."
+                ]
+            },
+            {
+                id: "t6", category: "Earth-616 Comics", era: "1970 – 1979", title: "The Bronze Age (Realism & Tragedy)",
+                summary: "Stories tackle grounded themes, cosmic horror, and permanent loss.",
+                events: [
+                    "The Kree-Skrull War erupts across Earth and space.",
+                    "The Night Gwen Stacy Died reshapes Spider-Man forever (1973).",
+                    "The All-New, All-Different X-Men debut (Wolverine, Storm, Nightcrawler, Colossus)."
+                ]
+            },
+            {
+                id: "t7", category: "Earth-616 Comics", era: "1980 – 1989", title: "Dark Phoenix, Future Past & Secret Wars",
+                summary: "X-Men dominate comics and Marvel launches its first massive crossover event.",
+                events: [
+                    "The Dark Phoenix Saga ends with Jean Grey's sacrifice (1980).",
+                    "Days of Future Past introduces dystopian Sentinels (1981).",
+                    "The Beyonder abducts heroes and villains to Battleworld in Secret Wars (1984)."
+                ]
+            },
+            {
+                id: "t8", category: "Earth-616 Comics", era: "1990 – 1999", title: "The Infinity Gauntlet & 1990s Extremes",
+                summary: "Cosmic stakes peak with Thanos while mutant and symbiote titles explode.",
+                events: [
+                    "Thanos snaps half of all life out of existence in Infinity Gauntlet (1991).",
+                    "Age of Apocalypse rewrites reality in Legion's wake (1995).",
+                    "Onslaught forces the Avengers & FF into a temporary pocket universe."
+                ]
+            },
+            {
+                id: "t9", category: "Earth-616 Comics", era: "2004 – 2005", title: "Disassembled & House of M",
+                summary: "Scarlet Witch suffers a catastrophic breakdown that reshapes the mutant race.",
+                events: [
+                    "Avengers Disassembled destroys the mansion and kills Vision & Hawkeye.",
+                    "House of M creates a mutant-dominated world before Wanda whispers 'No More Mutants.'",
+                    "Over 90% of mutants lose their powers overnight."
+                ]
+            },
+            {
+                id: "t10", category: "Earth-616 Comics", era: "2006 – 2007", title: "Civil War & Annihilation",
+                summary: "Earth's heroes fracture over registration while cosmic heroes battle extinction.",
+                events: [
+                    "The Superhuman Registration Act splits Iron Man and Captain America.",
+                    "Captain America surrenders and is assassinated on the courthouse steps.",
+                    "Annihilus invades the universe in Annihilation; Nova and Guardians rise."
+                ]
+            },
+            {
+                id: "t11", category: "Earth-616 Comics", era: "2007 – 2008", title: "World War Hulk & Secret Invasion",
+                summary: "Hulk returns for revenge and Skrull infiltrators expose Earth's paranoia.",
+                events: [
+                    "Exiled by the Illuminati, Hulk returns from Sakaar and defeats nearly everyone.",
+                    "Secret Invasion reveals Skrulls had replaced key heroes for years.",
+                    "Norman Osborn kills the Skrull Queen and takes over S.H.I.E.L.D. as H.A.M.M.E.R."
+                ]
+            },
+            {
+                id: "t12", category: "Earth-616 Comics", era: "2012 – 2014", title: "Avengers vs. X-Men & Infinity",
+                summary: "The Phoenix Force returns and Thanos attacks a distracted Earth.",
+                events: [
+                    "Avengers and X-Men clash over Hope Summers and the Phoenix Force.",
+                    "Thanos invades Earth in Infinity while the Avengers fight the Builders in space."
+                ]
+            },
+            {
+                id: "t13", category: "Earth-616 Comics", era: "2015", title: "Secret Wars (Incursions & Battleworld)",
+                summary: "The Multiverse collapses into a single patchwork planet ruled by God Emperor Doom.",
+                events: [
+                    "Earth-616 and Ultimate Earth-1610 collide in the final Incursion.",
+                    "Doctor Doom steals Beyonders' power to forge Battleworld.",
+                    "Reed Richards and Franklin restore the Multiverse, bringing Miles Morales to 616."
+                ]
+            },
+            {
+                id: "t14", category: "Earth-616 Comics", era: "2019 – 2021", title: "Krakoa Era & King in Black",
+                summary: "Mutants unite on a living island nation while Knull plunges Earth into darkness.",
+                events: [
+                    "House of X / Powers of X establish the sovereign mutant nation of Krakoa with resurrection.",
+                    "Knull invades Earth with a symbiote army; Eddie Brock becomes the new King in Black."
+                ]
+            },
+            {
+                id: "t15", category: "Earth-616 Comics", era: "2022 – 2024", title: "Judgment Day, Fall of X & Blood Hunt",
+                summary: "Celestials judge Earth, Krakoa falls, and vampires blot out the sun.",
+                events: [
+                    "A.X.E.: Judgment Day pits Avengers, X-Men, and Eternals against a resurrected Celestial.",
+                    "Orchis attacks the Hellfire Gala, ending the first Krakoan age.",
+                    "Vampires launch a global blackout during Blood Hunt."
+                ]
+            },
+            {
+                id: "t16", category: "MCU Timeline", era: "2008 – 2012", title: "MCU Phase 1: Avengers Assembled",
+                summary: "Nick Fury builds the Avengers Initiative culminating in the Battle of New York.",
+                events: [
+                    "Tony Stark reveals 'I am Iron Man' (2008).",
+                    "Thor is banished to Earth; Steve Rogers wakes up in the modern era.",
+                    "Loki invades New York with the Chitauri; the original six Avengers unite."
+                ]
+            },
+            {
+                id: "t17", category: "MCU Timeline", era: "2013 – 2015", title: "MCU Phase 2: Fall of S.H.I.E.L.D.",
+                summary: "Hydra destroys S.H.I.E.L.D. from within and Ultron threatens extinction.",
+                events: [
+                    "Winter Soldier reveals Hydra infiltration; S.H.I.E.L.D. collapses.",
+                    "The Guardians of the Galaxy form to guard the Power Stone.",
+                    "Ultron lifts Sokovia into the sky; Vision is born."
+                ]
+            },
+            {
+                id: "t18", category: "MCU Timeline", era: "2016 – 2019", title: "MCU Phase 3: The Infinity Saga Finale",
+                summary: "The Avengers split, Thanos snaps half of all life, and heroes undo it in Endgame.",
+                events: [
+                    "Civil War fractures the Avengers over the Sokovia Accords.",
+                    "Thanos gathers all six Infinity Stones and executes the Snap (2018).",
+                    "Five years later, the Time Heist reverses the Blip; Tony Stark sacrifices himself."
+                ]
+            },
+            {
+                id: "t19", category: "MCU Timeline", era: "2021 – 2022", title: "MCU Phase 4: Dawn of the Multiverse",
+                summary: "The Sacred Timeline fractures and a new generation of heroes steps up.",
+                events: [
+                    "Sylvie kills He Who Remains in Loki, unleashing the branching Multiverse.",
+                    "Spider-Man: No Way Home unites Tobey, Andrew, and Tom's Spider-Men.",
+                    "WandaVision, Shang-Chi, Eternals, and Wakanda Forever expand the world."
+                ]
+            },
+            {
+                id: "t20", category: "MCU Timeline", era: "2023 – 2025", title: "MCU Phase 5: Incursions & Legacy",
+                summary: "Deadpool & Wolverine bridge the Fox legacy universe into the MCU.",
+                events: [
+                    "Guardians Vol. 3 closes the Rocket & Star-Lord chapter.",
+                    "Deadpool & Wolverine traverse the Void to save Earth-10005.",
+                    "Captain America: Brave New World & Thunderbolts* reshape Earth's hero teams."
+                ]
+            },
+            {
+                id: "t21", category: "MCU Timeline", era: "2025 – 2027", title: "MCU Phase 6: Doomsday & Secret Wars",
+                summary: "The Fantastic Four arrive as the Multiverse Saga builds toward Doctor Doom.",
+                events: [
+                    "The Fantastic Four: First Steps introduces Marvel's First Family.",
+                    "Avengers: Doomsday and Avengers: Secret Wars culminate the Multiverse Saga."
+                ]
+            },
+            {
+                id: "t22", category: "Multiverse & Alt Realities", era: "Various Realities", title: "Key Alternate Universes",
+                summary: "Iconic parallel worlds outside Earth-616 and MCU Earth-199999.",
+                events: [
+                    "Earth-1610 (Original Ultimate Universe): Home of Miles Morales & Ultimate Spider-Man.",
+                    "Earth-65: Gwen Stacy becomes Spider-Woman (Ghost-Spider).",
+                    "Earth-928 (2099): Miguel O'Hara is Spider-Man in a cyberpunk future.",
+                    "Earth-807128 (Old Man Logan): Wasteland ruled by villains.",
+                    "Earth-10005: Classic Fox X-Men, Logan, and Deadpool timeline.",
+                    "Earth-6160 (New Ultimate Universe): Jonathan Hickman's reimagined world."
+                ]
+            }
+        ];
+
+        const TIMELINE_CATEGORIES = ["All", "Cosmic & Ancient", "Earth-616 Comics", "MCU Timeline", "Multiverse & Alt Realities"];
+
+        // ============================================================
+        // 3. COMICS DATASET (80 LANDMARK COMICS, 1939–2024)
+        // ============================================================
+        const COMICS = [
+            { year: 1939, era: "Golden Age", title: "Marvel Comics #1", summary: "The debut of Timely Comics, introducing the original Human Torch and Namor.", chars: "Human Torch (Jim Hammond), Namor", impact: "Launched the entire Marvel publishing lineage.", status: "Essential History" },
+            { year: 1941, era: "Golden Age", title: "Captain America Comics #1", summary: "Steve Rogers famously punches Adolf Hitler on the cover in his first appearance.", chars: "Captain America, Bucky, Red Skull", impact: "Defined patriotic superhero comics during WWII.", status: "Essential History" },
+            { year: 1961, era: "Silver Age", title: "Fantastic Four #1", summary: "Four astronauts gain cosmic powers and form Marvel's First Family.", chars: "Mr. Fantastic, Invisible Woman, Human Torch, The Thing", impact: "Sparked the modern Marvel Universe.", status: "Must Read" },
+            { year: 1962, era: "Silver Age", title: "Incredible Hulk #1", summary: "Dr. Bruce Banner is caught in a gamma bomb blast and becomes the Hulk.", chars: "Bruce Banner / Hulk, Thunderbolt Ross", impact: "Introduced the ultimate monster-hero dichotomy.", status: "Essential History" },
+            { year: 1962, era: "Silver Age", title: "Amazing Fantasy #15", summary: "Teenager Peter Parker learns that with great power comes great responsibility.", chars: "Spider-Man, Uncle Ben, Aunt May", impact: "Created the most relatable superhero icon in history.", status: "Must Read" },
+            { year: 1962, era: "Silver Age", title: "Journey into Mystery #83", summary: "Dr. Donald Blake discovers a wooden cane that transforms him into Thor.", chars: "Thor, Odin", impact: "Brought Norse mythology into the Marvel cosmos.", status: "Essential History" },
+            { year: 1963, era: "Silver Age", title: "Tales of Suspense #39", summary: "Billionaire Tony Stark builds his first gray armor in captivity.", chars: "Iron Man", impact: "Laid the foundation for tech-based heroes.", status: "Essential History" },
+            { year: 1963, era: "Silver Age", title: "Strange Tales #110", summary: "Arrogant surgeon Stephen Strange debuts as Master of the Mystic Arts.", chars: "Doctor Strange, Ancient One", impact: "Opened the door to Marvel's supernatural & multiverse side.", status: "Essential History" },
+            { year: 1963, era: "Silver Age", title: "The Avengers #1", summary: "Loki's scheme unites Iron Man, Thor, Hulk, Ant-Man, and Wasp.", chars: "Avengers, Loki", impact: "Formed Earth's Mightiest Heroes.", status: "Must Read" },
+            { year: 1963, era: "Silver Age", title: "The X-Men #1", summary: "Professor X leads his five teenage mutants against Magneto.", chars: "Cyclops, Jean Grey, Beast, Iceman, Angel, Magneto", impact: "Launched the enduring mutant allegory.", status: "Essential History" },
+            { year: 1964, era: "Silver Age", title: "The Avengers #4", summary: "Captain America is discovered frozen in the Arctic and joins the team.", chars: "Captain America, Avengers", impact: "Bridged the Golden Age directly into modern continuity.", status: "Essential History" },
+            { year: 1964, era: "Silver Age", title: "Daredevil #1", summary: "Blind lawyer Matt Murdock protects Hell's Kitchen.", chars: "Daredevil, Foggy Nelson", impact: "Created Marvel's premier street-level hero.", status: "Classic" },
+            { year: 1966, era: "Silver Age", title: "Fantastic Four #48–50 (Galactus Trilogy)", summary: "The Silver Surfer arrives heralding Galactus, the Devourer of Worlds.", chars: "Galactus, Silver Surfer, Fantastic Four, Watcher", impact: "Elevated superhero stakes to a cosmic scale.", status: "Must Read" },
+            { year: 1966, era: "Silver Age", title: "Fantastic Four #52", summary: "T'Challa, King of Wakanda, invites the FF only to test them in combat.", chars: "Black Panther, Fantastic Four", impact: "Introduced the first mainstream Black superhero.", status: "Must Read" },
+            { year: 1968, era: "Silver Age", title: "Silver Surfer #1", summary: "Philosophical exploration of Norrin Radd's sacrifice and exile on Earth.", chars: "Silver Surfer, Galactus, Mephisto", impact: "Redefined comics as poetic science fiction.", status: "Classic" },
+            { year: 1971, era: "Bronze Age", title: "Avengers #89–97 (Kree-Skrull War)", summary: "Earth becomes caught in the crossfire of two galactic empires.", chars: "Avengers, Captain Marvel (Mar-Vell), Ronan", impact: "Set the blueprint for epic crossover events.", status: "Classic" },
+            { year: 1973, era: "Bronze Age", title: "Amazing Spider-Man #121–122", summary: "Green Goblin throws Gwen Stacy from a bridge, changing comics forever.", chars: "Spider-Man, Gwen Stacy, Green Goblin", impact: "Marked the unofficial end of the innocent Silver Age.", status: "Must Read" },
+            { year: 1974, era: "Bronze Age", title: "Incredible Hulk #181", summary: "Wolverine makes his first full appearance fighting Hulk and Wendigo.", chars: "Wolverine, Hulk, Wendigo", impact: "Introduced one of Marvel's biggest breakout stars.", status: "Essential History" },
+            { year: 1975, era: "Bronze Age", title: "Giant-Size X-Men #1", summary: "A new international X-Men roster rescues the original team from Krakoa.", chars: "Storm, Wolverine, Nightcrawler, Colossus", impact: "Saved the X-Men line and made it a juggernaut.", status: "Must Read" },
+            { year: 1979, era: "Bronze Age", title: "Iron Man #128 (Demon in a Bottle)", summary: "Tony Stark confronts his debilitating alcoholism.", chars: "Iron Man, Justin Hammer", impact: "Pioneered grounded, mature storytelling in comics.", status: "Must Read" },
+            { year: 1980, era: "1980s Classics", title: "Uncanny X-Men #129–137 (Dark Phoenix)", summary: "Jean Grey becomes the corrupted Dark Phoenix and consumes a star.", chars: "Jean Grey, Cyclops, Wolverine, Emma Frost", impact: "Widely considered the greatest X-Men story ever told.", status: "Must Read" },
+            { year: 1981, era: "1980s Classics", title: "Uncanny X-Men #141–142 (Days of Future Past)", summary: "Kate Pryde travels back in time to stop a dystopian Sentinel future.", chars: "Kitty Pryde, Wolverine, Sentinels", impact: "Defined X-Men time-travel lore.", status: "Must Read" },
+            { year: 1982, era: "1980s Classics", title: "Wolverine (1982 Miniseries)", summary: "Chris Claremont and Frank Miller send Logan to Japan for honor and love.", chars: "Wolverine, Mariko Yashida", impact: "Shaped Wolverine's iconic samurai persona.", status: "Must Read" },
+            { year: 1982, era: "1980s Classics", title: "X-Men: God Loves, Man Kills", summary: "Reverend William Stryker leads a violent crusade against mutants.", chars: "X-Men, Magneto, Stryker", impact: "Sharpest real-world allegory in X-Men history.", status: "Must Read" },
+            { year: 1984, era: "1980s Classics", title: "Marvel Super Heroes Secret Wars #1–12", summary: "The Beyonder teleports heroes and villains to Battleworld.", chars: "Spider-Man, Doctor Doom, Beyonder, Avengers, X-Men", impact: "Birth of Marvel's annual event comic & the black symbiote suit.", status: "Essential History" },
+            { year: 1986, era: "1980s Classics", title: "Daredevil: Born Again", summary: "Kingpin learns Matt Murdock's identity and systematically ruins his life.", chars: "Daredevil, Kingpin, Karen Page", impact: "A masterpiece of noir tragedy and redemption.", status: "Must Read" },
+            { year: 1987, era: "1980s Classics", title: "Kraven's Last Hunt", summary: "Kraven buries Spider-Man alive and dons his costume to prove superiority.", chars: "Spider-Man, Kraven the Hunter", impact: "The darkest, most psychological Spider-Man story ever.", status: "Must Read" },
+            { year: 1988, era: "1980s Classics", title: "Amazing Spider-Man #300", summary: "Eddie Brock bonds with the alien symbiote and becomes Venom.", chars: "Spider-Man, Venom", impact: "Launched one of Marvel's top anti-heroes.", status: "Essential History" },
+            { year: 1991, era: "1990s Era", title: "Weapon X (Marvel Comics Presents #72–84)", summary: "Barry Windsor-Smith reveals how Logan received his adamantium skeleton.", chars: "Wolverine, Professor", impact: "Definitive, terrifying origin of Wolverine's trauma.", status: "Must Read" },
+            { year: 1991, era: "1990s Era", title: "X-Men #1 (Jim Lee)", summary: "Blue and Gold teams clash with Magneto on Asteroid M.", chars: "X-Men, Magneto", impact: "Best-selling single comic issue in American history.", status: "Essential History" },
+            { year: 1991, era: "1990s Era", title: "The Infinity Gauntlet #1–6", summary: "Thanos snaps away half the universe to court Mistress Death.", chars: "Thanos, Adam Warlock, Silver Surfer, Avengers", impact: "Blueprint for Avengers: Infinity War & Endgame.", status: "Must Read" },
+            { year: 1992, era: "1990s Era", title: "The Infinity War #1–6", summary: "Adam Warlock's evil persona Magus threatens reality with doppelgängers.", chars: "Adam Warlock, Magus, Thanos", impact: "Direct sequel escalating cosmic stakes.", status: "Recommended" },
+            { year: 1993, era: "1990s Era", title: "Maximum Carnage", summary: "Carnage leads a bloody rampage through New York City.", chars: "Spider-Man, Venom, Carnage", impact: "Iconic 90s symbiote event.", status: "Fan Favorite" },
+            { year: 1993, era: "1990s Era", title: "Daredevil: The Man Without Fear", summary: "Frank Miller & John Romita Jr. retell Matt Murdock's gritty origin.", chars: "Daredevil, Stick, Elektra, Kingpin", impact: "Direct inspiration for the Netflix Daredevil series.", status: "Must Read" },
+            { year: 1994, era: "1990s Era", title: "Marvels #1–4", summary: "Photographer Phil Sheldon witnesses Marvel's history from street level.", chars: "Phil Sheldon, Galactus, Avengers, X-Men", impact: "Stunning painted art showing how normal people view gods.", status: "Must Read" },
+            { year: 1995, era: "1990s Era", title: "Age of Apocalypse", summary: "Legion kills Xavier in the past, creating a brutal mutant world.", chars: "Magneto, Apocalypse, Nate Grey, Weapon X", impact: "One of the wildest alternate-reality X-Men crossovers.", status: "Classic" },
+            { year: 2000, era: "2000s–2010s", title: "Ultimate Spider-Man #1", summary: "Brian Michael Bendis reimagines Peter Parker for the 21st century.", chars: "Peter Parker (1610), Mary Jane, Norman Osborn", impact: "Revitalized Marvel for a whole new generation.", status: "Must Read" },
+            { year: 2001, era: "2000s–2010s", title: "New X-Men (E Is for Extinction)", summary: "Grant Morrison shakes up mutants with Genosha's destruction.", chars: "Cyclops, Jean Grey, Emma Frost, Cassandra Nova", impact: "Modernized the X-Men line into bold sci-fi.", status: "Must Read" },
+            { year: 2001, era: "2000s–2010s", title: "Alias #1", summary: "Hard-drinking private investigator Jessica Jones debuts under MAX.", chars: "Jessica Jones, Luke Cage, Purple Man", impact: "Introduced grounded, adult storytelling to Marvel.", status: "Must Read" },
+            { year: 2002, era: "2000s–2010s", title: "The Ultimates #1", summary: "Hyper-modern, cinematic take on the Avengers featuring Samuel L. Jackson Fury.", chars: "Nick Fury, Iron Man, Captain America, Thor", impact: "Heavily shaped the aesthetic of the MCU.", status: "Recommended" },
+            { year: 2004, era: "2000s–2010s", title: "Astonishing X-Men: Gifted", summary: "The X-Men face a mutant 'cure' and Colossus returns.", chars: "Cyclops, Emma Frost, Kitty Pryde, Wolverine", impact: "Beloved, cinematic fan-favorite X-Men run.", status: "Must Read" },
+            { year: 2004, era: "2000s–2010s", title: "Avengers Disassembled", summary: "The worst day in Avengers history tears the team apart.", chars: "Scarlet Witch, Iron Man, Captain America", impact: "Kicked off the modern decade of interconnected events.", status: "Essential History" },
+            { year: 2005, era: "2000s–2010s", title: "New Avengers #1", summary: "A prison break forms a new Avengers squad with Spider-Man & Wolverine.", chars: "Luke Cage, Spider-Man, Wolverine, Iron Man, Cap", impact: "Brought Marvel's biggest solo icons onto one team.", status: "Recommended" },
+            { year: 2005, era: "2000s–2010s", title: "Captain America: The Winter Soldier", summary: "Bucky Barnes returns as a brainwashed Soviet assassin.", chars: "Captain America, Winter Soldier, Nick Fury", impact: "One of the greatest Cap stories ever written.", status: "Must Read" },
+            { year: 2005, era: "2000s–2010s", title: "House of M #1–8", summary: "Scarlet Witch creates a mutant utopia then erases most mutant powers.", chars: "Scarlet Witch, Magneto, Wolverine, Avengers", impact: "Defined mutant status quo for nearly a decade.", status: "Must Read" },
+            { year: 2006, era: "2000s–2010s", title: "Planet Hulk", summary: "Exiled into space, Hulk becomes a gladiator and king of Sakaar.", chars: "Hulk, Caiera, Korg, Miek", impact: "Inspired Thor: Ragnarok and elevated Hulk lore.", status: "Must Read" },
+            { year: 2006, era: "2000s–2010s", title: "Annihilation #1–6", summary: "Annihilus's cosmic swarm destroys empires; Nova leads the counterattack.", chars: "Nova, Silver Surfer, Annihilus, Star-Lord", impact: "Revived Marvel's entire cosmic universe.", status: "Must Read" },
+            { year: 2006, era: "2000s–2010s", title: "Civil War #1–7", summary: "Iron Man and Captain America lead opposing factions over registration.", chars: "Iron Man, Captain America, Spider-Man", impact: "Massive cultural crossover & MCU inspiration.", status: "Must Read" },
+            { year: 2006, era: "2000s–2010s", title: "Doctor Strange: The Oath", summary: "Stephen Strange searches for a cure to save Wong's life.", chars: "Doctor Strange, Wong, Night Nurse", impact: "Concise, brilliant solo Doctor Strange tale.", status: "Recommended" },
+            { year: 2007, era: "2000s–2010s", title: "World War Hulk #1–5", summary: "A furious Hulk returns to Earth seeking revenge on the Illuminati.", chars: "Hulk, Iron Man, Sentry, Doctor Strange", impact: "Peak raw power spectacle for the Hulk.", status: "Fan Favorite" },
+            { year: 2008, era: "2000s–2010s", title: "Secret Invasion #1–8", summary: "Shapeshifting Skrulls launch a coordinated takeover of Earth.", chars: "Nick Fury, Avengers, Skrull Queen, Norman Osborn", impact: "Triggered the Dark Reign era.", status: "Essential History" },
+            { year: 2008, era: "2000s–2010s", title: "Old Man Logan", summary: "An aged Wolverine crosses a supervillain-ruled wasteland.", chars: "Wolverine, Hawkeye, Hulk Gang", impact: "Directly inspired the movie Logan (2017).", status: "Must Read" },
+            { year: 2010, era: "2000s–2010s", title: "Uncanny X-Force: The Apocalypse Solution", summary: "Wolverine's secret black-ops team handles threats before they happen.", chars: "Wolverine, Deadpool, Archangel, Fantomex, Psylocke", impact: "Widely praised as the best Deadpool & X-Force run.", status: "Must Read" },
+            { year: 2011, era: "2000s–2010s", title: "Ultimate Fallout #4", summary: "Miles Morales makes his historic debut following Peter's death.", chars: "Miles Morales", impact: "Created a generational Spider-Man icon.", status: "Must Read" },
+            { year: 2012, era: "2000s–2010s", title: "Avengers vs. X-Men #1–12", summary: "Earth's two biggest teams battle over the returning Phoenix Force.", chars: "Avengers, X-Men, Hope Summers, Cyclops", impact: "Reshaped mutant and Avenger politics.", status: "Recommended" },
+            { year: 2012, era: "2000s–2010s", title: "Hawkeye #1 (Matt Fraction)", summary: "What Clint Barton does when he isn't saving the world with the Avengers.", chars: "Hawkeye, Kate Bishop, Pizza Dog", impact: "Eisner-winning indie-style superhero classic.", status: "Must Read" },
+            { year: 2012, era: "2000s–2010s", title: "Thor: God of Thunder #1 (God Butcher)", summary: "Three Thors from past, present, and future battle Gorr the God Butcher.", chars: "Thor, Gorr the God Butcher", impact: "Masterpiece run that defined modern Thor.", status: "Must Read" },
+            { year: 2013, era: "2000s–2010s", title: "Superior Spider-Man #1", summary: "Doctor Octopus swaps minds with Peter Parker to prove he's a better hero.", chars: "Otto Octavius / Spider-Man", impact: "Bold, memorable twist on Spider-Man lore.", status: "Fan Favorite" },
+            { year: 2013, era: "2000s–2010s", title: "Infinity #1–6", summary: "Avengers fight in space while Thanos invades Wakanda and Earth.", chars: "Thanos, Black Bolt, Avengers, Corvus Glaive", impact: "Introduced the Black Order seen in Infinity War.", status: "Must Read" },
+            { year: 2014, era: "2000s–2010s", title: "Ms. Marvel #1 (Kamala Khan)", summary: "A teenage Pakistani-American fangirl in Jersey City gains shapeshifting powers.", chars: "Kamala Khan / Ms. Marvel", impact: "Breakout modern hero beloved worldwide.", status: "Must Read" },
+            { year: 2014, era: "2000s–2010s", title: "Edge of Spider-Verse #2", summary: "First appearance of Gwen Stacy as Spider-Woman of Earth-65.", chars: "Spider-Gwen / Ghost-Spider", impact: "Instant fan phenomenon & Spider-Verse star.", status: "Essential History" },
+            { year: 2015, era: "2000s–2010s", title: "Secret Wars (2015) #1–9", summary: "Jonathan Hickman's grand finale destroys the Multiverse to forge Battleworld.", chars: "God Emperor Doom, Reed Richards, Molecule Man, Miles", impact: "Arguably the greatest modern Marvel event.", status: "Must Read" },
+            { year: 2015, era: "2000s–2010s", title: "The Vision #1–12", summary: "Vision builds a suburban android family in a haunting tragedy.", chars: "Vision, Virginia, Viv, Vin", impact: "Critically acclaimed sci-fi masterpiece.", status: "Must Read" },
+            { year: 2018, era: "Modern Era", title: "Immortal Hulk #1", summary: "Al Ewing turns Hulk back into a chilling, immortal horror icon.", chars: "Hulk, Devil Hulk, Joe Fixit, Leader", impact: "Revitalized Hulk with cosmic horror & body horror.", status: "Must Read" },
+            { year: 2018, era: "Modern Era", title: "Venom #1 (Donny Cates)", summary: "Eddie Brock uncovers the ancient symbiote god Knull.", chars: "Venom, Knull, Dylan Brock", impact: "Completely reinvented symbiote mythology.", status: "Must Read" },
+            { year: 2019, era: "Modern Era", title: "House of X / Powers of X", summary: "Mutants declare sovereignty on Krakoa and conquer death itself.", chars: "Professor X, Magneto, Moira MacTaggert, Wolverine", impact: "Most radical reinvention of the X-Men in decades.", status: "Must Read" },
+            { year: 2020, era: "Modern Era", title: "King in Black #1–5", summary: "Knull shrouds Earth in darkness while heroes make a desperate last stand.", chars: "Knull, Venom, Sentry, Silver Surfer, Thor", impact: "Crowned Eddie Brock as the new God of Symbiotes.", status: "Fan Favorite" },
+            { year: 2021, era: "Modern Era", title: "Eternals (Kieron Gillen)", summary: "Deep, witty dive into the Eternals' immortal secrets and Thanos's heritage.", chars: "Ikaris, Sersi, Druig, Thanos", impact: "Set up A.X.E.: Judgment Day.", status: "Recommended" },
+            { year: 2022, era: "Modern Era", title: "A.X.E.: Judgment Day", summary: "A resurrected Celestial gives humanity 24 hours to justify its existence.", chars: "Avengers, X-Men, Eternals, Progenitor", impact: "Uniquely philosophical crossover event.", status: "Recommended" },
+            { year: 2023, era: "Modern Era", title: "X-Men: Hellfire Gala (2023)", summary: "Orchis attacks Krakoa, plunging mutantkind into the Fall of X.", chars: "X-Men, Nimrod, Kamala Khan, Emma Frost", impact: "Shocking turning point for the Krakoa era.", status: "Essential History" },
+            { year: 2024, era: "Modern Era", title: "Ultimate Spider-Man (2024) #1", summary: "An older, married Peter Parker becomes Spider-Man in Earth-6160.", chars: "Peter Parker, Mary Jane, Green Goblin", impact: "Instant smash hit of the New Ultimate Universe.", status: "Must Read" },
+            { year: 2024, era: "Modern Era", title: "Blood Hunt #1–5", summary: "Vampires blot out the sun in a global supernatural war.", chars: "Avengers, Blade, Doctor Strange, Moon Knight", impact: "Major modern horror-action event.", status: "Modern Event" },
+            { year: 1968, era: "Silver Age", title: "Captain Marvel #1", summary: "Kree warrior Mar-Vell is sent to spy on Earth.", chars: "Mar-Vell", impact: "Began the Captain Marvel legacy.", status: "Classic" },
+            { year: 1972, era: "Bronze Age", title: "Marvel Spotlight #5", summary: "Stuntman Johnny Blaze makes a deal with the devil and becomes Ghost Rider.", chars: "Ghost Rider (Johnny Blaze)", impact: "Ignited Marvel's supernatural biker mythos.", status: "Essential History" },
+            { year: 1974, era: "Bronze Age", title: "Amazing Spider-Man #129", summary: "The Punisher debuts as a ruthless vigilante hired to kill Spider-Man.", chars: "Punisher, Spider-Man, Jackal", impact: "Introduced Marvel's ultimate anti-hero gunman.", status: "Essential History" },
+            { year: 1977, era: "Bronze Age", title: "What If? #1", summary: "Uatu the Watcher asks: What if Spider-Man joined the Fantastic Four?", chars: "The Watcher, Spider-Man, FF", impact: "Popularized alternate-reality storytelling.", status: "Classic" },
+            { year: 1984, era: "1980s Classics", title: "Thor #337", summary: "Alien warrior Beta Ray Bill lifts Mjolnir and proves himself worthy.", chars: "Beta Ray Bill, Thor, Odin", impact: "First non-Asgardian worthy of Thor's hammer.", status: "Fan Favorite" },
+            { year: 1998, era: "1990s Era", title: "Inhumans #1 (Paul Jenkins)", summary: "A gripping political drama exploring Black Bolt's royal family.", chars: "Black Bolt, Medusa, Maximus", impact: "Definitive modern portrait of Attilan.", status: "Recommended" },
+            { year: 2015, era: "2000s–2010s", title: "Darth Vader / Black Panther (Coates)", summary: "Ta-Nehisi Coates explores a revolutionary philosophical arc for Wakanda.", chars: "Black Panther, Shuri, Storm", impact: "Deepened Wakanda's modern cultural mythology.", status: "Recommended" },
+            { year: 2020, era: "Modern Era", title: "Daredevil (Chip Zdarsky)", summary: "Matt Murdock accidentally kills a man and spirals into faith and guilt.", chars: "Daredevil, Elektra, Kingpin", impact: "One of the finest modern Daredevil runs.", status: "Must Read" }
+        ];
+
+        const COMIC_ERAS = ["All", "Golden Age", "Silver Age", "Bronze Age", "1980s Classics", "1990s Era", "2000s–2010s", "Modern Era"];
+
+        // ============================================================
+        // 4. MOVIES & TV DATASET (81 TITLES)
+        // ============================================================
+        const MOVIES_AND_TV = [
+            // MCU Phase 1
+            { release: 1, chrono: 3, title: "Iron Man", year: "2008", type: "Movie", category: "Phase 1" },
+            { release: 2, chrono: 5, title: "The Incredible Hulk", year: "2008", type: "Movie", category: "Phase 1" },
+            { release: 3, chrono: 4, title: "Iron Man 2", year: "2010", type: "Movie", category: "Phase 1" },
+            { release: 4, chrono: 6, title: "Thor", year: "2011", type: "Movie", category: "Phase 1" },
+            { release: 5, chrono: 1, title: "Captain America: The First Avenger", year: "2011", type: "Movie", category: "Phase 1" },
+            { release: 6, chrono: 7, title: "The Avengers", year: "2012", type: "Movie", category: "Phase 1" },
+            // MCU Phase 2
+            { release: 7, chrono: 8, title: "Iron Man 3", year: "2013", type: "Movie", category: "Phase 2" },
+            { release: 8, chrono: 9, title: "Thor: The Dark World", year: "2013", type: "Movie", category: "Phase 2" },
+            { release: 9, chrono: 10, title: "Captain America: The Winter Soldier", year: "2014", type: "Movie", category: "Phase 2" },
+            { release: 10, chrono: 11, title: "Guardians of the Galaxy", year: "2014", type: "Movie", category: "Phase 2" },
+            { release: 11, chrono: 12, title: "Guardians of the Galaxy Vol. 2", year: "2017", type: "Movie", category: "Phase 2" },
+            { release: 12, chrono: 15, title: "Avengers: Age of Ultron", year: "2015", type: "Movie", category: "Phase 2" },
+            { release: 13, chrono: 16, title: "Ant-Man", year: "2015", type: "Movie", category: "Phase 2" },
+            // MCU Phase 3
+            { release: 14, chrono: 17, title: "Captain America: Civil War", year: "2016", type: "Movie", category: "Phase 3" },
+            { release: 15, chrono: 19, title: "Doctor Strange", year: "2016", type: "Movie", category: "Phase 3" },
+            { release: 16, chrono: 21, title: "Spider-Man: Homecoming", year: "2017", type: "Movie", category: "Phase 3" },
+            { release: 17, chrono: 22, title: "Thor: Ragnarok", year: "2017", type: "Movie", category: "Phase 3" },
+            { release: 18, chrono: 20, title: "Black Panther", year: "2018", type: "Movie", category: "Phase 3" },
+            { release: 19, chrono: 24, title: "Avengers: Infinity War", year: "2018", type: "Movie", category: "Phase 3" },
+            { release: 20, chrono: 23, title: "Ant-Man and the Wasp", year: "2018", type: "Movie", category: "Phase 3" },
+            { release: 21, chrono: 2, title: "Captain Marvel", year: "2019", type: "Movie", category: "Phase 3" },
+            { release: 22, chrono: 25, title: "Avengers: Endgame", year: "2019", type: "Movie", category: "Phase 3" },
+            { release: 23, chrono: 29, title: "Spider-Man: Far From Home", year: "2019", type: "Movie", category: "Phase 3" },
+            // MCU Phase 4
+            { release: 24, chrono: 26, title: "WandaVision", year: "2021", type: "TV Series", category: "Phase 4" },
+            { release: 25, chrono: 27, title: "The Falcon and the Winter Soldier", year: "2021", type: "TV Series", category: "Phase 4" },
+            { release: 26, chrono: 28, title: "Loki (Season 1)", year: "2021", type: "TV Series", category: "Phase 4" },
+            { release: 27, chrono: 18, title: "Black Widow", year: "2021", type: "Movie", category: "Phase 4" },
+            { release: 28, chrono: 30, title: "Shang-Chi and the Legend of the Ten Rings", year: "2021", type: "Movie", category: "Phase 4" },
+            { release: 29, chrono: 31, title: "Eternals", year: "2021", type: "Movie", category: "Phase 4" },
+            { release: 30, chrono: 33, title: "Hawkeye", year: "2021", type: "TV Series", category: "Phase 4" },
+            { release: 31, chrono: 32, title: "Spider-Man: No Way Home", year: "2021", type: "Movie", category: "Phase 4" },
+            { release: 32, chrono: 34, title: "Moon Knight", year: "2022", type: "TV Series", category: "Phase 4" },
+            { release: 33, chrono: 35, title: "Doctor Strange in the Multiverse of Madness", year: "2022", type: "Movie", category: "Phase 4" },
+            { release: 34, chrono: 36, title: "Ms. Marvel", year: "2022", type: "TV Series", category: "Phase 4" },
+            { release: 35, chrono: 37, title: "Thor: Love and Thunder", year: "2022", type: "Movie", category: "Phase 4" },
+            { release: 36, chrono: 38, title: "She-Hulk: Attorney at Law", year: "2022", type: "TV Series", category: "Phase 4" },
+            { release: 37, chrono: 39, title: "Black Panther: Wakanda Forever", year: "2022", type: "Movie", category: "Phase 4" },
+            // MCU Phase 5
+            { release: 38, chrono: 40, title: "Ant-Man and the Wasp: Quantumania", year: "2023", type: "Movie", category: "Phase 5" },
+            { release: 39, chrono: 41, title: "Guardians of the Galaxy Vol. 3", year: "2023", type: "Movie", category: "Phase 5" },
+            { release: 40, chrono: 42, title: "Secret Invasion", year: "2023", type: "TV Series", category: "Phase 5" },
+            { release: 41, chrono: 43, title: "Loki (Season 2)", year: "2023", type: "TV Series", category: "Phase 5" },
+            { release: 42, chrono: 44, title: "The Marvels", year: "2023", type: "Movie", category: "Phase 5" },
+            { release: 43, chrono: 45, title: "Echo", year: "2024", type: "TV Series", category: "Phase 5" },
+            { release: 44, chrono: 46, title: "Deadpool & Wolverine", year: "2024", type: "Movie", category: "Phase 5" },
+            { release: 45, chrono: 47, title: "Agatha All Along", year: "2024", type: "TV Series", category: "Phase 5" },
+            { release: 46, chrono: 48, title: "Captain America: Brave New World", year: "2025", type: "Movie", category: "Phase 5" },
+            { release: 47, chrono: 49, title: "Daredevil: Born Again", year: "2025", type: "TV Series", category: "Phase 5" },
+            { release: 48, chrono: 50, title: "Thunderbolts*", year: "2025", type: "Movie", category: "Phase 5" },
+            { release: 49, chrono: 51, title: "Ironheart", year: "2025", type: "TV Series", category: "Phase 5" },
+            // MCU Phase 6
+            { release: 50, chrono: 52, title: "The Fantastic Four: First Steps", year: "2025", type: "Movie", category: "Phase 6" },
+            { release: 51, chrono: 53, title: "Avengers: Doomsday", year: "2026", type: "Movie", category: "Phase 6" },
+            { release: 52, chrono: 54, title: "Avengers: Secret Wars", year: "2027", type: "Movie", category: "Phase 6" },
+            // Defenders Saga
+            { release: 53, chrono: 14, title: "Daredevil (Seasons 1–3)", year: "2015–18", type: "TV Series", category: "Defenders Saga" },
+            { release: 54, chrono: 14.1, title: "Jessica Jones (Seasons 1–3)", year: "2015–19", type: "TV Series", category: "Defenders Saga" },
+            { release: 55, chrono: 14.2, title: "Luke Cage (Seasons 1–2)", year: "2016–18", type: "TV Series", category: "Defenders Saga" },
+            { release: 56, chrono: 14.3, title: "Iron Fist (Seasons 1–2)", year: "2017–18", type: "TV Series", category: "Defenders Saga" },
+            { release: 57, chrono: 14.4, title: "The Defenders", year: "2017", type: "TV Series", category: "Defenders Saga" },
+            { release: 58, chrono: 14.5, title: "The Punisher (Seasons 1–2)", year: "2017–19", type: "TV Series", category: "Defenders Saga" },
+            // ABC / Hulu Era
+            { release: 59, chrono: 8.5, title: "Agents of S.H.I.E.L.D. (S1–7)", year: "2013–20", type: "TV Series", category: "ABC / Hulu" },
+            { release: 60, chrono: 1.5, title: "Agent Carter (S1–2)", year: "2015–16", type: "TV Series", category: "ABC / Hulu" },
+            { release: 61, chrono: 14.6, title: "Runaways (S1–3)", year: "2017–19", type: "TV Series", category: "ABC / Hulu" },
+            { release: 62, chrono: 14.7, title: "Cloak & Dagger (S1–2)", year: "2018–19", type: "TV Series", category: "ABC / Hulu" },
+            // Specials & Animation
+            { release: 63, chrono: 13, title: "I Am Groot (S1–2)", year: "2022–23", type: "Animation", category: "Specials & Anim" },
+            { release: 64, chrono: 39.2, title: "Werewolf by Night", year: "2022", type: "Special", category: "Specials & Anim" },
+            { release: 65, chrono: 39.5, title: "Guardians Holiday Special", year: "2022", type: "Special", category: "Specials & Anim" },
+            { release: 66, chrono: 60, title: "What If...? (S1–3)", year: "2021–24", type: "Animation", category: "Specials & Anim" },
+            { release: 67, chrono: 61, title: "X-Men '97", year: "2024", type: "Animation", category: "Specials & Anim" },
+            { release: 68, chrono: 62, title: "Your Friendly Neighborhood Spider-Man", year: "2025", type: "Animation", category: "Specials & Anim" },
+            // Legacy / Multiverse
+            { release: 69, chrono: 70, title: "Blade", year: "1998", type: "Movie", category: "Legacy / Multi" },
+            { release: 70, chrono: 71, title: "X-Men", year: "2000", type: "Movie", category: "Legacy / Multi" },
+            { release: 71, chrono: 72, title: "Spider-Man (Tobey Maguire)", year: "2002", type: "Movie", category: "Legacy / Multi" },
+            { release: 72, chrono: 73, title: "X2: X-Men United", year: "2003", type: "Movie", category: "Legacy / Multi" },
+            { release: 73, chrono: 74, title: "Spider-Man 2", year: "2004", type: "Movie", category: "Legacy / Multi" },
+            { release: 74, chrono: 75, title: "Fantastic Four (2005)", year: "2005", type: "Movie", category: "Legacy / Multi" },
+            { release: 75, chrono: 76, title: "Spider-Man 3", year: "2007", type: "Movie", category: "Legacy / Multi" },
+            { release: 76, chrono: 77, title: "The Amazing Spider-Man", year: "2012", type: "Movie", category: "Legacy / Multi" },
+            { release: 77, chrono: 78, title: "The Amazing Spider-Man 2", year: "2014", type: "Movie", category: "Legacy / Multi" },
+            { release: 78, chrono: 79, title: "X-Men: Days of Future Past", year: "2014", type: "Movie", category: "Legacy / Multi" },
+            { release: 79, chrono: 80, title: "Deadpool", year: "2016", type: "Movie", category: "Legacy / Multi" },
+            { release: 80, chrono: 81, title: "Logan", year: "2017", type: "Movie", category: "Legacy / Multi" },
+            { release: 81, chrono: 82, title: "Deadpool 2", year: "2018", type: "Movie", category: "Legacy / Multi" }
+        ];
+
+        const MOVIE_FILTERS = ["All", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5", "Phase 6", "Defenders Saga", "ABC / Hulu", "Specials & Anim", "Legacy / Multi"];
+
+        // ============================================================
+        // 5. STATE & HELPERS
+        // ============================================================
+        let activeView = "power";
+        let currentPowerTier = "All";
+        let currentPowerSort = "rank"; // 'rank' | 'score' | 'name'
+        let expandedChar = null;
+
+        let currentTimelineCat = "All";
+        let expandedTimelineId = null;
+
+        let currentComicEra = "All";
+        let expandedComicKey = null;
+
+        let currentMovieFilter = "All";
+        let currentMovieOrder = "release"; // 'release' | 'chrono'
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function getTierBadgeStyle(tier) {
+            switch (tier) {
+                case "Omnipotent & Cosmic": return "bg-red-50 text-marvel-red border-red-200";
+                case "Abstracts & Elders": return "bg-amber-50 text-amber-700 border-amber-200";
+                case "Skyfathers & Omega": return "bg-slate-900 text-white border-slate-900";
+                case "Heavy Hitters": return "bg-slate-100 text-slate-800 border-slate-300";
+                case "Enhanced & Tech": return "bg-white text-slate-700 border-slate-300";
+                default: return "bg-white text-slate-500 border-slate-200";
+            }
+        }
+
+        // ============================================================
+        // 6. NAVIGATION
+        // ============================================================
+        function switchView(view) {
+            activeView = view;
+            const views = ["power", "timeline", "comics", "movies"];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle("hidden", v !== view);
+            });
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const isActive = btn.dataset.view === view;
+                if (isActive) {
+                    btn.className = "nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border bg-marvel-red text-white border-marvel-red shadow-sm transition-all whitespace-nowrap cursor-pointer";
+                } else {
+                    btn.className = "nav-btn px-3 py-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider rounded-sm border bg-white text-slate-700 border-marvel-slateBorder hover:border-marvel-red hover:text-marvel-red transition-all whitespace-nowrap cursor-pointer";
+                }
+            });
+
+            const badge = document.getElementById("headerStatBadge");
+            if (badge) {
+                badge.textContent = view === "power" ? `${CHARACTERS.length} ENTITIES`
+                    : view === "timeline" ? `${TIMELINES.length} ERAS`
+                    : view === "comics" ? `${COMICS.length} COMICS`
+                    : `${MOVIES_AND_TV.length} TITLES`;
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================
+        // 7. RENDER: POWER INDEX
+        // ============================================================
+        function renderPowerPills() {
+            const container = document.getElementById("powerTierPills");
+            container.innerHTML = POWER_TIERS.map(tier => {
+                const active = tier === currentPowerTier;
+                return `<button data-tier="${escapeHtml(tier)}" class="power-tier-btn px-3 py-1 text-xs font-display font-semibold uppercase tracking-wider rounded-sm border whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? "bg-marvel-red text-white border-marvel-red" : "bg-marvel-ice text-slate-600 border-marvel-slateBorder hover:border-slate-400"
+                }">${escapeHtml(tier)}</button>`;
+            }).join("");
+
+            container.querySelectorAll(".power-tier-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentPowerTier = btn.dataset.tier;
+                    renderPowerPills();
+                    renderPowerList();
+                });
+            });
+        }
+
+        function renderPowerList() {
+            const q = document.getElementById("powerSearchInput").value.trim().toLowerCase();
+            let filtered = CHARACTERS.filter(c => {
+                const matchTier = currentPowerTier === "All" || c.tier === currentPowerTier;
+                const matchQ = !q ||
+                    c.name.toLowerCase().includes(q) ||
+                    c.alias.toLowerCase().includes(q) ||
+                    c.origin.toLowerCase().includes(q) ||
+                    c.abilities.toLowerCase().includes(q);
+                return matchTier && matchQ;
+            });
+
+            if (currentPowerSort === "rank") filtered.sort((a, b) => a.rank - b.rank);
+            else if (currentPowerSort === "score") filtered.sort((a, b) => b.score - a.score || a.rank - b.rank);
+            else if (currentPowerSort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            document.getElementById("powerTotalCount").textContent = CHARACTERS.length;
+            document.getElementById("powerShowingCount").textContent = filtered.length;
+
+            const listEl = document.getElementById("powerList");
+            const emptyEl = document.getElementById("powerEmpty");
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+            emptyEl.classList.add("hidden");
+
+            listEl.innerHTML = filtered.map(c => {
+                const isOpen = expandedChar === c.name;
+                const badgeClass = getTierBadgeStyle(c.tier);
+                return `
+                    <div class="accordion-item bg-white hover:bg-slate-50 transition-colors" data-open="${isOpen}">
+                        <button class="char-toggle w-full text-left px-4 py-3.5 grid grid-cols-12 gap-2 sm:gap-4 items-center cursor-pointer focus:outline-none" data-name="${escapeHtml(c.name)}" aria-expanded="${isOpen}">
+                            <div class="col-span-2 sm:col-span-1 font-display font-bold text-lg sm:text-xl leading-none ${c.rank <= 5 ? 'text-marvel-red' : 'text-slate-400'}">
+                                #${c.rank}
+                            </div>
+                            <div class="col-span-7 sm:col-span-5 flex items-center min-w-0">
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-marvel-ink leading-tight truncate">
+                                        ${escapeHtml(c.name)}
+                                    </div>
+                                    <div class="text-xs text-slate-500 truncate">${escapeHtml(c.alias)}</div>
+                                    <div class="sm:hidden mt-1">
+                                        <span class="inline-block text-[10px] font-display uppercase tracking-wider px-1.5 py-0.5 border rounded-sm ${badgeClass}">${escapeHtml(c.tier)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex sm:col-span-3 items-center">
+                                <span class="inline-block text-[11px] font-display font-semibold uppercase tracking-wider px-2 py-0.5 border rounded-sm ${badgeClass}">
+                                    ${escapeHtml(c.tier)}
+                                </span>
+                            </div>
+                            <div class="col-span-3 sm:col-span-3 flex items-center justify-end gap-2 sm:gap-3">
+                                <div class="flex flex-col items-end">
+                                    <span class="font-display font-bold text-base sm:text-lg text-marvel-ink leading-none">${c.score.toFixed(1)}</span>
+                                    <div class="w-14 sm:w-20 h-1.5 bg-slate-200 rounded-sm mt-1 overflow-hidden">
+                                        <div class="h-full bg-marvel-red" style="width:${Math.min(100, c.score)}%"></div>
+                                    </div>
+                                </div>
+                                <svg class="chevron-icon w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="px-4 pb-4 pt-1 sm:pl-16 border-t border-slate-100 bg-marvel-ice/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-slate-500 mb-0.5">Origin</div>
+                                        <div class="text-marvel-ink font-medium">${escapeHtml(c.origin)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-slate-500 mb-0.5">Key Abilities</div>
+                                        <div class="text-slate-700">${escapeHtml(c.abilities)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-marvel-red mb-0.5">Ranking Rationale</div>
+                                        <div class="text-slate-700">${escapeHtml(c.rationale)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            listEl.querySelectorAll(".char-toggle").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const name = btn.dataset.name;
+                    expandedChar = expandedChar === name ? null : name;
+                    renderPowerList();
+                });
+            });
+        }
+
+        // ============================================================
+        // 8. RENDER: TIMELINE
+        // ============================================================
+        function renderTimelinePills() {
+            const container = document.getElementById("timelineFilterPills");
+            container.innerHTML = TIMELINE_CATEGORIES.map(cat => {
+                const active = cat === currentTimelineCat;
+                return `<button data-cat="${escapeHtml(cat)}" class="tl-cat-btn px-3 py-1 text-xs font-display font-semibold uppercase tracking-wider rounded-sm border whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? "bg-marvel-red text-white border-marvel-red" : "bg-marvel-ice text-slate-600 border-marvel-slateBorder hover:border-slate-400"
+                }">${escapeHtml(cat)}</button>`;
+            }).join("");
+
+            container.querySelectorAll(".tl-cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentTimelineCat = btn.dataset.cat;
+                    renderTimelinePills();
+                    renderTimelineList();
+                });
+            });
+        }
+
+        function renderTimelineList() {
+            const filtered = TIMELINES.filter(t => currentTimelineCat === "All" || t.category === currentTimelineCat);
+            document.getElementById("timelineCount").textContent = filtered.length;
+            const listEl = document.getElementById("timelineList");
+
+            listEl.innerHTML = filtered.map(t => {
+                const isOpen = expandedTimelineId === t.id;
+                return `
+                    <div class="accordion-item bg-white border border-marvel-slateBorder rounded-sm shadow-sm overflow-hidden" data-open="${isOpen}">
+                        <button class="tl-toggle w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer" data-id="${t.id}" aria-expanded="${isOpen}">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[11px] font-display font-semibold uppercase tracking-wider px-2 py-0.5 bg-marvel-red text-white rounded-sm">${escapeHtml(t.era)}</span>
+                                    <span class="text-[11px] font-display font-semibold uppercase tracking-wider px-2 py-0.5 bg-marvel-ice border border-marvel-slateBorder text-slate-600 rounded-sm">${escapeHtml(t.category)}</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl uppercase tracking-wide text-marvel-ink">${escapeHtml(t.title)}</h3>
+                                <p class="text-sm text-slate-600">${escapeHtml(t.summary)}</p>
+                            </div>
+                            <svg class="chevron-icon w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-100 bg-marvel-ice/70">
+                                    <div class="text-[11px] font-display font-semibold uppercase tracking-wider text-marvel-red mb-2">Major Canonical Events</div>
+                                    <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+                                        ${t.events.map(ev => `<li>${escapeHtml(ev)}</li>`).join("")}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            listEl.querySelectorAll(".tl-toggle").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.dataset.id;
+                    expandedTimelineId = expandedTimelineId === id ? null : id;
+                    renderTimelineList();
+                });
+            });
+        }
+
+        // ============================================================
+        // 9. RENDER: COMICS (80 LANDMARK COMICS)
+        // ============================================================
+        function renderComicPills() {
+            const container = document.getElementById("comicsFilterPills");
+            container.innerHTML = COMIC_ERAS.map(era => {
+                const active = era === currentComicEra;
+                return `<button data-era="${escapeHtml(era)}" class="comic-era-btn px-3 py-1 text-xs font-display font-semibold uppercase tracking-wider rounded-sm border whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? "bg-marvel-red text-white border-marvel-red" : "bg-marvel-ice text-slate-600 border-marvel-slateBorder hover:border-slate-400"
+                }">${escapeHtml(era)}</button>`;
+            }).join("");
+
+            container.querySelectorAll(".comic-era-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentComicEra = btn.dataset.era;
+                    renderComicPills();
+                    renderComicsList();
+                });
+            });
+        }
+
+        function renderComicsList() {
+            const q = document.getElementById("comicsSearchInput").value.trim().toLowerCase();
+            let filtered = COMICS.filter(c => {
+                const matchEra = currentComicEra === "All" || c.era === currentComicEra;
+                const matchQ = !q ||
+                    c.title.toLowerCase().includes(q) ||
+                    String(c.year).includes(q) ||
+                    c.summary.toLowerCase().includes(q) ||
+                    c.chars.toLowerCase().includes(q);
+                return matchEra && matchQ;
+            }).sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+
+            document.getElementById("comicsCount").textContent = filtered.length;
+            const listEl = document.getElementById("comicsList");
+            const emptyEl = document.getElementById("comicsEmpty");
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+            emptyEl.classList.add("hidden");
+
+            listEl.innerHTML = filtered.map(c => {
+                const key = `${c.year}-${c.title}`;
+                const isOpen = expandedComicKey === key;
+                return `
+                    <div class="accordion-item bg-white border border-marvel-slateBorder rounded-sm shadow-sm overflow-hidden" data-open="${isOpen}">
+                        <button class="comic-toggle w-full text-left p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors cursor-pointer" data-key="${escapeHtml(key)}" aria-expanded="${isOpen}">
+                            <div class="flex items-start sm:items-center gap-3 min-w-0">
+                                <div class="font-display font-bold text-lg text-white bg-marvel-ink px-2.5 py-1 rounded-sm shrink-0">
+                                    ${c.year}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-display font-bold text-lg uppercase tracking-wide text-marvel-ink leading-tight">${escapeHtml(c.title)}</h3>
+                                        <span class="text-[10px] font-display font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-marvel-ice border border-marvel-slateBorder text-slate-600 rounded-sm">${escapeHtml(c.era)}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5 line-clamp-2">${escapeHtml(c.summary)}</p>
+                                </div>
+                            </div>
+                            <svg class="chevron-icon w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="px-4 pb-4 pt-3 border-t border-slate-100 bg-marvel-ice/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-slate-500 mb-0.5">Key Characters</div>
+                                        <div class="text-marvel-ink font-medium">${escapeHtml(c.chars)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-marvel-red mb-0.5">Universe Impact</div>
+                                        <div class="text-slate-700">${escapeHtml(c.impact)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-semibold uppercase tracking-wider text-[11px] text-slate-500 mb-0.5">Reading Status</div>
+                                        <span class="inline-block text-xs font-display font-semibold uppercase tracking-wider px-2 py-0.5 bg-red-50 text-marvel-red border border-red-200 rounded-sm">${escapeHtml(c.status)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            listEl.querySelectorAll(".comic-toggle").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const key = btn.dataset.key;
+                    expandedComicKey = expandedComicKey === key ? null : key;
+                    renderComicsList();
+                });
+            });
+        }
+
+        // ============================================================
+        // 10. RENDER: MOVIES & TV (81 TITLES)
+        // ============================================================
+        function renderMovieOrderBtns() {
+            const relBtn = document.getElementById("orderReleaseBtn");
+            const chrBtn = document.getElementById("orderChronoBtn");
+            if (currentMovieOrder === "release") {
+                relBtn.className = "px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm bg-marvel-red text-white shadow-sm cursor-pointer";
+                chrBtn.className = "px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm text-slate-600 hover:text-marvel-ink cursor-pointer";
+            } else {
+                chrBtn.className = "px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm bg-marvel-red text-white shadow-sm cursor-pointer";
+                relBtn.className = "px-3 py-1.5 text-xs font-display font-semibold uppercase tracking-wider rounded-sm text-slate-600 hover:text-marvel-ink cursor-pointer";
+            }
+        }
+
+        function renderMoviePills() {
+            const container = document.getElementById("moviesFilterPills");
+            container.innerHTML = MOVIE_FILTERS.map(f => {
+                const active = f === currentMovieFilter;
+                return `<button data-filter="${escapeHtml(f)}" class="movie-filter-btn px-3 py-1 text-xs font-display font-semibold uppercase tracking-wider rounded-sm border whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? "bg-marvel-red text-white border-marvel-red" : "bg-marvel-ice text-slate-600 border-marvel-slateBorder hover:border-slate-400"
+                }">${escapeHtml(f)}</button>`;
+            }).join("");
+
+            container.querySelectorAll(".movie-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentMovieFilter = btn.dataset.filter;
+                    renderMoviePills();
+                    renderMoviesList();
+                });
+            });
+        }
+
+        function renderMoviesList() {
+            const q = document.getElementById("moviesSearchInput").value.trim().toLowerCase();
+            let filtered = MOVIES_AND_TV.filter(m => {
+                const matchF = currentMovieFilter === "All" || m.category === currentMovieFilter;
+                const matchQ = !q ||
+                    m.title.toLowerCase().includes(q) ||
+                    m.year.toLowerCase().includes(q) ||
+                    m.category.toLowerCase().includes(q) ||
+                    m.type.toLowerCase().includes(q);
+                return matchF && matchQ;
+            });
+
+            if (currentMovieOrder === "release") filtered.sort((a, b) => a.release - b.release);
+            else filtered.sort((a, b) => a.chrono - b.chrono);
+
+            document.getElementById("moviesCount").textContent = filtered.length;
+            const listEl = document.getElementById("moviesList");
+            const emptyEl = document.getElementById("moviesEmpty");
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+            emptyEl.classList.add("hidden");
+
+            listEl.innerHTML = filtered.map((m, idx) => `
+                <div class="bg-white border border-marvel-slateBorder rounded-sm p-4 shadow-sm flex items-center gap-3.5 hover:border-marvel-red transition-colors">
+                    <div class="w-9 h-9 shrink-0 rounded-sm bg-marvel-ice border border-marvel-slateBorder flex items-center justify-center font-display font-bold text-sm text-marvel-red">
+                        ${idx + 1}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                            <span class="text-[10px] font-display font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-marvel-ink text-white rounded-sm">${escapeHtml(m.category)}</span>
+                            <span class="text-[10px] font-display font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-marvel-ice border border-marvel-slateBorder text-slate-600 rounded-sm">${escapeHtml(m.type)}</span>
+                            <span class="text-xs font-semibold text-slate-500 ml-auto">${escapeHtml(m.year)}</span>
+                        </div>
+                        <div class="font-display font-bold text-lg uppercase tracking-wide text-marvel-ink leading-tight truncate">
+                            ${escapeHtml(m.title)}
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ============================================================
+        // 11. INITIALIZATION
+        // ============================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            // Navigation
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.addEventListener("click", () => switchView(btn.dataset.view));
+            });
+            document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("power"));
+
+            // Power Index controls
+            document.getElementById("powerSearchInput").addEventListener("input", renderPowerList);
+            document.getElementById("powerSortBtn").addEventListener("click", () => {
+                const label = document.getElementById("powerSortLabel");
+                if (currentPowerSort === "rank") {
+                    currentPowerSort = "score";
+                    label.textContent = "Score (High→Low)";
+                } else if (currentPowerSort === "score") {
+                    currentPowerSort = "name";
+                    label.textContent = "Name (A→Z)";
+                } else {
+                    currentPowerSort = "rank";
+                    label.textContent = "Rank (High→Low)";
+                }
+                renderPowerList();
+            });
+
+            // Comics controls
+            document.getElementById("comicsSearchInput").addEventListener("input", renderComicsList);
+
+            // Movies controls
+            document.getElementById("moviesSearchInput").addEventListener("input", renderMoviesList);
+            document.getElementById("orderReleaseBtn").addEventListener("click", () => {
+                currentMovieOrder = "release";
+                renderMovieOrderBtns();
+                renderMoviesList();
+            });
+            document.getElementById("orderChronoBtn").addEventListener("click", () => {
+                currentMovieOrder = "chrono";
+                renderMovieOrderBtns();
+                renderMoviesList();
+            });
+
+            // Initial renders
+            renderPowerPills();
+            renderPowerList();
+            renderTimelinePills();
+            renderTimelineList();
+            renderComicPills();
+            renderComicsList();
+            renderMovieOrderBtns();
+            renderMoviePills();
+            renderMoviesList();
+
+            // Load directly into the icey white Power Index
+            switchView("power");
+        });
+    </script>
+</body>
+</html>
